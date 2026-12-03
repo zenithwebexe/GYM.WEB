@@ -5469,8 +5469,764 @@ body { background-color: #F5F5F7 !important; color: #1D1D1F !important; }
 }
 </style>
 
+
+<style id="iron-room-december-ui-refinement">
+  /* Trial booking: restrained liquid glass that stays legible over the hero media. */
+  #page-home .hero-actions .trial-cta {
+    color: #F8FAFB !important;
+    border: 1px solid rgba(255,255,255,.58) !important;
+    background: linear-gradient(145deg, rgba(255,255,255,.24), rgba(255,255,255,.09) 48%, rgba(6,20,27,.30)), rgba(22,38,47,.30) !important;
+    -webkit-backdrop-filter: blur(22px) saturate(170%) !important;
+    backdrop-filter: blur(22px) saturate(170%) !important;
+    box-shadow: inset 0 1px 0 rgba(255,255,255,.56), inset 0 -1px 0 rgba(255,255,255,.09), 0 12px 28px rgba(5,16,22,.22) !important;
+  }
+  #page-home .hero-actions .trial-cta:hover,
+  #page-home .hero-actions .trial-cta:focus-visible {
+    color: #FFFFFF !important;
+    border-color: rgba(255,255,255,.82) !important;
+    background: linear-gradient(145deg, rgba(255,255,255,.31), rgba(255,255,255,.12) 48%, rgba(6,20,27,.36)), rgba(22,38,47,.38) !important;
+    box-shadow: inset 0 1px 0 rgba(255,255,255,.7), 0 15px 34px rgba(5,16,22,.26), 0 0 0 3px rgba(255,255,255,.12) !important;
+  }
+  #page-home .hero-actions .trial-cta .trial-label,
+  #page-home .hero-actions .trial-cta .arrow { color: #FFFFFF !important; }
+
+  /* Give the Home page's next control a little more breathing room below the booking area. */
+  #page-home .flow-gateway--next { margin-top: 36px !important; }
+
+  /* Progress goal card: one clear heading, calm glass surface, no setup badge. */
+  #page-progress .goal-card {
+    padding: clamp(22px, 3vw, 30px) !important;
+    border: 1px solid rgba(255,255,255,.94) !important;
+    border-radius: 26px !important;
+    background: linear-gradient(148deg, rgba(255,255,255,.96), rgba(255,255,255,.82) 58%, rgba(230,236,239,.68)) !important;
+    box-shadow: inset 0 1px 0 rgba(255,255,255,.98), 0 18px 42px rgba(17,33,45,.075) !important;
+  }
+  #page-progress .goal-card-heading {
+    display: block !important;
+    margin: 0 0 23px !important;
+    padding: 0 0 17px !important;
+    border-bottom: 1px solid rgba(17,33,45,.09) !important;
+  }
+  #page-progress .goal-card-heading h3 {
+    margin: 0 !important;
+    color: #11212D !important;
+    font-size: clamp(25px, 3vw, 30px) !important;
+    line-height: 1.08 !important;
+    letter-spacing: -.055em !important;
+    font-weight: 850 !important;
+  }
+  #page-progress .goal-card .progress-status:empty { display: none !important; }
+  #page-progress .goal-card .progress-form { gap: 11px !important; }
+  #page-progress .goal-card .progress-input,
+  #page-progress .goal-card .progress-form select {
+    min-height: 50px !important;
+    border: 1px solid rgba(17,33,45,.10) !important;
+    border-radius: 14px !important;
+    background: rgba(255,255,255,.88) !important;
+    box-shadow: inset 0 1px 0 rgba(255,255,255,.98), 0 5px 14px rgba(17,33,45,.035) !important;
+    transition: border-color .18s ease, box-shadow .18s ease, background .18s ease !important;
+  }
+
+  /* A precise, quiet focus treatment for Progress controls—visible, but not a harsh outline. */
+  #page-progress .progress-input:focus-visible,
+  #page-progress .progress-form select:focus-visible {
+    outline: none !important;
+    border-color: rgba(37,55,69,.48) !important;
+    background: #FFFFFF !important;
+    box-shadow: 0 0 0 3px rgba(37,55,69,.12), inset 0 1px 0 rgba(255,255,255,.98) !important;
+  }
+  #page-progress .glass-btn:focus-visible,
+  #page-progress .bmi-calculate:focus-visible,
+  #page-progress .weight-update-button:focus-visible {
+    outline: none !important;
+    box-shadow: 0 0 0 3px rgba(37,55,69,.16), 0 9px 22px rgba(17,33,45,.14), inset 0 1px 0 rgba(255,255,255,.4) !important;
+  }
+
+  /* Current streak: count sits directly above a small, warm flame mark. */
+  #page-progress .streak-numbers {
+    display: flex !important;
+    align-items: center !important;
+    justify-content: flex-start !important;
+    min-height: 90px !important;
+    margin: 2px 0 18px !important;
+  }
+  #page-progress .streak-flame-stat {
+    display: flex !important;
+    flex-direction: column !important;
+    align-items: center !important;
+    justify-content: center !important;
+    gap: 1px !important;
+    min-width: 72px !important;
+  }
+  #page-progress .streak-flame-stat strong {
+    display: block !important;
+    color: #11212D !important;
+    font-size: 37px !important;
+    font-weight: 850 !important;
+    line-height: .98 !important;
+    letter-spacing: -.06em !important;
+    font-variant-numeric: tabular-nums !important;
+  }
+  #page-progress .streak-flame-icon {
+    display: block !important;
+    width: 32px !important;
+    height: 36px !important;
+    color: #E58A45 !important;
+    filter: drop-shadow(0 3px 5px rgba(229,138,69,.18)) !important;
+  }
+  #page-progress .weekly-progress strong { font-variant-numeric: tabular-nums; }
+
+  @media (max-width: 760px) {
+    #page-home .flow-gateway--next { margin-top: 42px !important; }
+    #page-progress .goal-card { padding: 22px 18px !important; }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    #page-progress .goal-card .progress-input,
+    #page-progress .goal-card .progress-form select { transition: none !important; }
+  }
+</style>
+
+
+<style id="iron-room-final-user-refinements">
+  /* HOME CTA — keep the original deep-black button; add only a restrained glass surface. */
+  #page-home .hero-actions .trial-cta {
+    color: #FFFFFF !important;
+    background: linear-gradient(180deg, rgba(255,255,255,.12) 0%, rgba(255,255,255,.035) 42%, rgba(0,0,0,.10) 100%), #06141B !important;
+    border: 1px solid rgba(255,255,255,.22) !important;
+    -webkit-backdrop-filter: none !important;
+    backdrop-filter: none !important;
+    box-shadow: inset 0 1px 0 rgba(255,255,255,.19), inset 0 -1px 0 rgba(0,0,0,.38), 0 9px 24px rgba(6,20,27,.20) !important;
+  }
+  #page-home .hero-actions .trial-cta:hover,
+  #page-home .hero-actions .trial-cta:focus-visible {
+    color: #FFFFFF !important;
+    background: linear-gradient(180deg, rgba(255,255,255,.16), rgba(255,255,255,.045) 48%, rgba(0,0,0,.12)), #0A202A !important;
+    border-color: rgba(255,255,255,.34) !important;
+    box-shadow: inset 0 1px 0 rgba(255,255,255,.24), inset 0 -1px 0 rgba(0,0,0,.42), 0 12px 28px rgba(6,20,27,.24) !important;
+  }
+  #page-home .hero-actions .trial-cta .trial-label,
+  #page-home .hero-actions .trial-cta .arrow { color: #FFFFFF !important; }
+  #page-home .hero-actions .trial-cta .trial-orbit {
+    inset: 1px !important;
+    left: 1px !important;
+    width: auto !important;
+    height: auto !important;
+    opacity: .28 !important;
+    transform: none !important;
+    transition: none !important;
+    animation: none !important;
+    background: linear-gradient(110deg, transparent 0%, rgba(255,255,255,.10) 48%, transparent 100%) !important;
+    -webkit-mask: none !important;
+    mask: none !important;
+  }
+
+  /* Put more breathing room between the home booking form and the NEXT control. */
+  #page-home .flow-gateway--next { margin: 68px auto 24px !important; }
+  @media (max-width: 760px) {
+    #page-home .flow-gateway--next { margin-top: 78px !important; margin-bottom: 28px !important; }
+  }
+
+  /* Commitment row: current streak (count stacked over flame) sits beside the goal count. */
+  #page-progress .challenge-progress-top {
+    display: flex !important;
+    flex-direction: row !important;
+    align-items: center !important;
+    justify-content: space-between !important;
+    gap: 12px !important;
+  }
+  #page-progress .challenge-progress-top > .challenge-progress-label {
+    display: grid !important;
+    flex: 1 1 auto !important;
+    gap: 3px !important;
+    min-width: 0 !important;
+  }
+  #page-progress .challenge-progress-meta {
+    display: flex !important;
+    flex: 0 0 auto !important;
+    align-items: center !important;
+    justify-content: flex-end !important;
+    gap: 10px !important;
+    min-width: 0 !important;
+  }
+  #page-progress .challenge-progress-meta .streak-numbers {
+    display: flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+    min-height: 0 !important;
+    margin: 0 !important;
+  }
+  #page-progress .challenge-progress-meta .streak-flame-stat {
+    display: flex !important;
+    flex-direction: column !important;
+    align-items: center !important;
+    justify-content: center !important;
+    gap: 0 !important;
+    min-width: 27px !important;
+  }
+  #page-progress .challenge-progress-meta .streak-flame-stat strong {
+    display: block !important;
+    color: #11212D !important;
+    font-size: 18px !important;
+    font-weight: 850 !important;
+    line-height: .95 !important;
+    letter-spacing: -.045em !important;
+    font-variant-numeric: tabular-nums !important;
+  }
+  #page-progress .challenge-progress-meta .streak-flame-icon {
+    display: block !important;
+    width: 19px !important;
+    height: 21px !important;
+    color: #E58A45 !important;
+    transform-origin: 50% 90% !important;
+    filter: drop-shadow(0 2px 4px rgba(229,138,69,.24)) !important;
+    animation: ironRoomFlameFlicker 1.55s ease-in-out infinite !important;
+  }
+  #page-progress #targetDaysCount {
+    display: block !important;
+    color: #53616A !important;
+    font-size: 10px !important;
+    font-weight: 800 !important;
+    line-height: 1.2 !important;
+    letter-spacing: 0 !important;
+    text-transform: none !important;
+    white-space: nowrap !important;
+  }
+  #page-progress .streak-message:empty { display: none !important; }
+  @keyframes ironRoomFlameFlicker {
+    0%, 100% { transform: translateY(0) scale(1) rotate(-1deg); filter: drop-shadow(0 2px 3px rgba(229,138,69,.18)); }
+    45% { transform: translateY(-1px) scale(1.08,1.12) rotate(1.5deg); filter: drop-shadow(0 3px 6px rgba(229,138,69,.34)); }
+    72% { transform: translateY(0) scale(.98,1.03) rotate(-1deg); }
+  }
+  @media (max-width: 390px) {
+    #page-progress .challenge-progress-top { gap: 7px !important; }
+    #page-progress .challenge-progress-meta { gap: 7px !important; }
+    #page-progress #targetDaysCount { font-size: 9px !important; }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    #page-progress .challenge-progress-meta .streak-flame-icon { animation: none !important; }
+  }
+</style>
+
+
+
+<style id="iron-room-progress-glass-and-visit-card-refinement">
+  /* Remove the small Progress eyebrow; the main title now leads the section. */
+  #page-progress .progress-heading .section-kicker { display: none !important; }
+  #page-progress .progress-heading { margin-top: 0 !important; }
+
+  /* Branded custom select controls: dark glass menus with quiet white selection states. */
+  #page-progress .progress-select-shell {
+    position: relative !important;
+    width: 100% !important;
+    min-width: 0 !important;
+    z-index: 1;
+  }
+  #page-progress .progress-select-shell.is-open { z-index: 80 !important; }
+  #page-progress .progress-native-select {
+    position: absolute !important;
+    width: 1px !important;
+    height: 1px !important;
+    padding: 0 !important;
+    margin: -1px !important;
+    overflow: hidden !important;
+    clip: rect(0,0,0,0) !important;
+    clip-path: inset(50%) !important;
+    white-space: nowrap !important;
+    border: 0 !important;
+    opacity: 0 !important;
+    pointer-events: none !important;
+  }
+  #page-progress .progress-select-trigger {
+    width: 100% !important;
+    min-height: 52px !important;
+    display: flex !important;
+    align-items: center !important;
+    justify-content: space-between !important;
+    gap: 14px !important;
+    padding: 0 15px !important;
+    border: 1px solid rgba(17,33,45,.13) !important;
+    border-radius: 15px !important;
+    color: #11212D !important;
+    background: linear-gradient(145deg, rgba(255,255,255,.94), rgba(238,242,245,.78)) !important;
+    box-shadow: inset 0 1px 0 rgba(255,255,255,.98), inset 0 -1px 0 rgba(17,33,45,.025), 0 6px 16px rgba(17,33,45,.045) !important;
+    font: 650 12px var(--font-body) !important;
+    text-align: left !important;
+    cursor: pointer !important;
+    transition: border-color .2s ease, box-shadow .2s ease, transform .2s ease, background .2s ease !important;
+  }
+  #page-progress .progress-select-trigger:hover,
+  #page-progress .progress-select-shell.is-open .progress-select-trigger,
+  #page-progress .progress-select-trigger:focus-visible {
+    outline: none !important;
+    border-color: rgba(17,33,45,.34) !important;
+    background: linear-gradient(145deg, #FFFFFF, rgba(233,239,242,.92)) !important;
+    box-shadow: 0 0 0 3px rgba(17,33,45,.07), inset 0 1px 0 #FFFFFF, 0 9px 20px rgba(17,33,45,.07) !important;
+  }
+  #page-progress .progress-select-value { min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+  #page-progress .progress-select-chevron {
+    width: 29px !important;
+    height: 29px !important;
+    display: grid !important;
+    place-items: center !important;
+    flex: 0 0 29px !important;
+    border: 1px solid rgba(17,33,45,.11) !important;
+    border-radius: 50% !important;
+    color: #FFFFFF !important;
+    background: linear-gradient(145deg, #253745, #0D1A22) !important;
+    box-shadow: inset 0 1px 0 rgba(255,255,255,.2), 0 3px 8px rgba(17,33,45,.16) !important;
+    transition: transform .2s ease !important;
+  }
+  #page-progress .progress-select-chevron svg { width: 14px !important; height: 14px !important; }
+  #page-progress .progress-select-shell.is-open .progress-select-chevron { transform: rotate(180deg) !important; }
+  #page-progress .progress-select-menu[hidden] { display: none !important; }
+  #page-progress .progress-select-menu {
+    position: absolute !important;
+    top: calc(100% + 9px) !important;
+    left: 0 !important;
+    right: 0 !important;
+    z-index: 90 !important;
+    display: grid !important;
+    gap: 5px !important;
+    max-height: 246px !important;
+    overflow-y: auto !important;
+    padding: 8px !important;
+    border: 1px solid rgba(255,255,255,.20) !important;
+    border-radius: 18px !important;
+    color: #FFFFFF !important;
+    background: linear-gradient(150deg, rgba(37,55,69,.98), rgba(7,18,25,.98)) !important;
+    box-shadow: inset 0 1px 0 rgba(255,255,255,.16), 0 18px 38px rgba(7,18,25,.25) !important;
+    -webkit-backdrop-filter: blur(18px) saturate(145%) !important;
+    backdrop-filter: blur(18px) saturate(145%) !important;
+    overscroll-behavior: contain !important;
+  }
+  #page-progress .progress-select-option {
+    width: 100% !important;
+    min-height: 44px !important;
+    display: flex !important;
+    align-items: center !important;
+    justify-content: space-between !important;
+    gap: 12px !important;
+    padding: 10px 12px !important;
+    border: 1px solid transparent !important;
+    border-radius: 12px !important;
+    color: rgba(255,255,255,.84) !important;
+    background: transparent !important;
+    font: 600 12px var(--font-body) !important;
+    text-align: left !important;
+    cursor: pointer !important;
+    transition: background .16s ease, border-color .16s ease, color .16s ease, transform .16s ease !important;
+  }
+  #page-progress .progress-select-option::after {
+    content: '';
+    width: 17px;
+    height: 17px;
+    flex: 0 0 17px;
+    display: grid;
+    place-items: center;
+    border: 1px solid rgba(255,255,255,.28);
+    border-radius: 50%;
+    color: #11212D;
+    font-size: 10px;
+    line-height: 1;
+  }
+  #page-progress .progress-select-option[aria-selected="true"] {
+    color: #FFFFFF !important;
+    border-color: rgba(255,255,255,.16) !important;
+    background: linear-gradient(100deg, rgba(255,255,255,.16), rgba(255,255,255,.07)) !important;
+  }
+  #page-progress .progress-select-option[aria-selected="true"]::after {
+    content: '✓';
+    border-color: rgba(255,255,255,.9);
+    background: #FFFFFF;
+  }
+  #page-progress .progress-select-option:hover,
+  #page-progress .progress-select-option:focus-visible {
+    outline: none !important;
+    color: #FFFFFF !important;
+    border-color: rgba(255,255,255,.18) !important;
+    background: rgba(255,255,255,.12) !important;
+  }
+  #page-progress .goal-card { position: relative !important; z-index: 1 !important; overflow: visible !important; }
+  #page-progress .goal-card .progress-form { position: relative !important; overflow: visible !important; }
+  #page-progress .progress-grid { align-items: start !important; }
+  @media (prefers-reduced-motion: reduce) {
+    #page-progress .progress-select-trigger,
+    #page-progress .progress-select-chevron,
+    #page-progress .progress-select-option { transition: none !important; }
+  }
+
+  /* Streak digit is printed over the flame itself. The old 0/90-days text is removed. */
+  #page-progress .challenge-progress-meta .streak-flame-stat {
+    position: relative !important;
+    display: inline-grid !important;
+    place-items: center !important;
+    width: 42px !important;
+    min-width: 42px !important;
+    height: 42px !important;
+    flex: 0 0 42px !important;
+    overflow: visible !important;
+  }
+  #page-progress .challenge-progress-meta .streak-flame-icon {
+    position: absolute !important;
+    inset: 3px auto auto 50% !important;
+    display: block !important;
+    width: 36px !important;
+    height: 39px !important;
+    transform: translateX(-50%) !important;
+    transform-origin: 50% 90% !important;
+    z-index: 1 !important;
+    animation: ironRoomOverlayFlameFlicker 1.55s ease-in-out infinite !important;
+  }
+  #page-progress .challenge-progress-meta .streak-flame-stat strong {
+    position: absolute !important;
+    z-index: 2 !important;
+    top: 8px !important;
+    left: 50% !important;
+    display: block !important;
+    transform: translateX(-50%) !important;
+    color: #FFFFFF !important;
+    font-size: 15px !important;
+    line-height: 1 !important;
+    font-weight: 900 !important;
+    letter-spacing: -.045em !important;
+    text-shadow: 0 1px 3px rgba(91,43,10,.55) !important;
+    font-variant-numeric: tabular-nums !important;
+    pointer-events: none !important;
+  }
+  #page-progress #targetDaysCount { display: none !important; }
+  #page-progress .challenge-progress-meta { gap: 0 !important; }
+  @keyframes ironRoomOverlayFlameFlicker {
+    0%, 100% { transform: translateX(-50%) translateY(0) scale(1) rotate(-1deg); }
+    45% { transform: translateX(-50%) translateY(-1px) scale(1.08,1.12) rotate(1.5deg); }
+    72% { transform: translateX(-50%) translateY(0) scale(.98,1.03) rotate(-1deg); }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    #page-progress .challenge-progress-meta .streak-flame-icon { animation: none !important; transform: translateX(-50%) !important; }
+  }
+
+  /* Home next-page control sits lower, leaving a deliberate pause after the trial form. */
+  #page-home .flow-gateway--next { margin: 108px auto 32px !important; }
+  @media (max-width: 760px) {
+    #page-home .flow-gateway--next { margin: 120px auto 34px !important; }
+  }
+
+  /* Rounded glass information card at the end of Visit. */
+  .creator-demo-card {
+    width: min(calc(100% - 36px), 900px) !important;
+    display: grid !important;
+    grid-template-columns: minmax(0, .85fr) minmax(0, 1.15fr) !important;
+    align-items: center !important;
+    gap: 24px !important;
+    margin: 32px auto 28px !important;
+    padding: 25px 27px !important;
+    border: 1px solid rgba(255,255,255,.96) !important;
+    border-radius: 27px !important;
+    background: linear-gradient(145deg, rgba(255,255,255,.94), rgba(255,255,255,.73) 56%, rgba(222,229,233,.57)) !important;
+    box-shadow: inset 0 1px 0 rgba(255,255,255,.98), inset 0 -1px 0 rgba(17,33,45,.025), 0 18px 42px rgba(17,33,45,.085) !important;
+  }
+  .creator-demo-header { display: grid; gap: 17px; align-content: center; }
+  .creator-demo-identity, .creator-demo-number { display: grid; gap: 4px; }
+  .creator-demo-label, .creator-demo-number span {
+    color: #829097 !important;
+    font-size: 9px !important;
+    font-weight: 850 !important;
+    letter-spacing: .17em !important;
+    text-transform: uppercase !important;
+  }
+  .creator-demo-identity strong {
+    color: #11212D !important;
+    font-size: clamp(20px, 2.8vw, 26px) !important;
+    font-weight: 850 !important;
+    line-height: 1.1 !important;
+    letter-spacing: -.045em !important;
+  }
+  .creator-demo-number { width: fit-content; text-decoration: none !important; }
+  .creator-demo-number strong { color: #253745 !important; font-size: 15px !important; font-weight: 800 !important; letter-spacing: .015em !important; }
+  .creator-demo-divider { display: none !important; }
+  .creator-demo-content { min-width: 0; display: grid; justify-items: start; gap: 9px; padding-left: 24px; border-left: 1px solid rgba(17,33,45,.12); }
+  .creator-demo-badge {
+    display: inline-flex !important;
+    align-items: center !important;
+    min-height: 24px !important;
+    padding: 0 10px !important;
+    border: 1px solid rgba(17,33,45,.12) !important;
+    border-radius: 999px !important;
+    color: #53616A !important;
+    background: rgba(255,255,255,.58) !important;
+    font-size: 8px !important;
+    font-weight: 850 !important;
+    letter-spacing: .15em !important;
+  }
+  .creator-demo-lead { margin: 0 !important; color: #11212D !important; font-size: 13px !important; font-weight: 750 !important; line-height: 1.6 !important; }
+  .creator-demo-copy { margin: 0 !important; color: #69767D !important; font-size: 11px !important; line-height: 1.65 !important; }
+  .creator-demo-action {
+    display: inline-flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+    gap: 10px !important;
+    min-height: 39px !important;
+    margin-top: 3px !important;
+    padding: 0 15px !important;
+    border: 1px solid rgba(255,255,255,.17) !important;
+    border-radius: 999px !important;
+    color: #FFFFFF !important;
+    background: linear-gradient(145deg, #253745, #07151D) !important;
+    box-shadow: inset 0 1px 0 rgba(255,255,255,.16), 0 7px 16px rgba(17,33,45,.15) !important;
+    font-size: 9px !important;
+    font-weight: 850 !important;
+    letter-spacing: .08em !important;
+    text-decoration: none !important;
+    transition: transform .2s ease, box-shadow .2s ease !important;
+  }
+  .creator-demo-action:hover { transform: translateY(-2px) !important; box-shadow: inset 0 1px 0 rgba(255,255,255,.2), 0 10px 22px rgba(17,33,45,.2) !important; }
+  .creator-demo-action:focus-visible, .creator-demo-number:focus-visible { outline: 2px solid #253745 !important; outline-offset: 3px !important; }
+  @media (max-width: 620px) {
+    .creator-demo-card {
+      width: calc(100% - 30px) !important;
+      grid-template-columns: 1fr !important;
+      gap: 17px !important;
+      margin: 25px auto 24px !important;
+      padding: 21px 19px !important;
+      border-radius: 23px !important;
+    }
+    .creator-demo-header { grid-template-columns: 1fr auto; align-items: center; gap: 14px; }
+    .creator-demo-number { justify-self: end; text-align: right; }
+    .creator-demo-content { padding: 17px 0 0 !important; border-left: 0 !important; border-top: 1px solid rgba(17,33,45,.12) !important; }
+  }
+  @media (prefers-reduced-motion: reduce) { .creator-demo-action { transition: none !important; } }
+</style>
+
+
+<style id="iron-room-goal-fold-flame-footer-polish">
+  /* Saved goal: fold the long setup form away smoothly and retain a compact editable summary. */
+  #page-progress .goal-card #progressGoalForm {
+    max-height: 1200px !important;
+    opacity: 1 !important;
+    overflow: hidden !important;
+    transform: translateY(0) !important;
+    transition: max-height .48s cubic-bezier(.2,.75,.2,1), opacity .28s ease, transform .38s cubic-bezier(.2,.75,.2,1) !important;
+    will-change: max-height, opacity, transform;
+  }
+  #page-progress .goal-card #progressGoalForm.is-folded {
+    max-height: 0 !important;
+    opacity: 0 !important;
+    transform: translateY(-9px) !important;
+    pointer-events: none !important;
+  }
+  /* Cancel restores the form in one layout pass; only composited properties fade in. */
+  #page-progress .goal-card #progressGoalForm.goal-no-layout-transition {
+    transition: opacity .18s ease, transform .18s ease !important;
+    will-change: opacity, transform !important;
+  }
+  #page-progress #goalSummary[hidden],
+  #page-progress #goalCancelButton[hidden] { display: none !important; }
+  #page-progress .goal-summary {
+    grid-template-columns: minmax(0,1fr) auto !important;
+    align-items: center !important;
+    gap: 14px !important;
+    margin-top: 0 !important;
+    padding: 17px 17px 17px 18px !important;
+    border: 1px solid rgba(255,255,255,.94) !important;
+    border-radius: 18px !important;
+    background: linear-gradient(145deg, rgba(255,255,255,.92), rgba(232,238,241,.66)) !important;
+    box-shadow: inset 0 1px 0 rgba(255,255,255,.98), 0 10px 25px rgba(17,33,45,.055) !important;
+    animation: goalSummaryArrive .36s cubic-bezier(.2,.8,.2,1) both;
+  }
+  #page-progress .goal-summary-content { min-width: 0; display: grid; gap: 5px; }
+  #page-progress .goal-summary-content .goal-summary-label { color: #849198 !important; font-size: 8px !important; letter-spacing: .18em !important; }
+  #page-progress .goal-summary-content strong { color: #11212D !important; font-size: 17px !important; font-weight: 850 !important; letter-spacing: -.025em !important; line-height: 1.2 !important; }
+  #page-progress .goal-summary-content > span:last-child { color: #66747C !important; font-size: 10px !important; line-height: 1.6 !important; }
+  #page-progress .goal-edit-button {
+    display: inline-flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+    gap: 9px !important;
+    min-height: 39px !important;
+    padding: 0 13px !important;
+    border: 1px solid rgba(255,255,255,.28) !important;
+    border-radius: 999px !important;
+    color: #FFFFFF !important;
+    background: linear-gradient(145deg, #253745, #07151D) !important;
+    box-shadow: inset 0 1px 0 rgba(255,255,255,.18), 0 6px 15px rgba(17,33,45,.14) !important;
+    font: 750 9px var(--font-body) !important;
+    letter-spacing: .07em !important;
+    white-space: nowrap !important;
+    cursor: pointer !important;
+    transition: transform .2s ease, box-shadow .2s ease !important;
+  }
+  #page-progress .goal-edit-button:hover { transform: translateY(-2px) !important; box-shadow: inset 0 1px 0 rgba(255,255,255,.22), 0 9px 19px rgba(17,33,45,.2) !important; }
+  #page-progress .goal-edit-button:focus-visible,
+  #page-progress .goal-cancel-button:focus-visible { outline: 2px solid rgba(37,55,69,.58) !important; outline-offset: 3px !important; }
+  #page-progress .goal-cancel-button {
+    min-height: 42px !important;
+    border: 1px solid rgba(17,33,45,.13) !important;
+    border-radius: 13px !important;
+    color: #53616A !important;
+    background: rgba(255,255,255,.55) !important;
+    font: 700 10px var(--font-body) !important;
+    cursor: pointer !important;
+  }
+  @keyframes goalSummaryArrive {
+    from { opacity: 0; transform: translateY(-7px) scale(.99); }
+    to { opacity: 1; transform: translateY(0) scale(1); }
+  }
+
+  /* Warm layered radiance makes the flame read as a live ember, without a neon glow. */
+  #page-progress .challenge-progress-meta .streak-flame-stat::before {
+    content: "" !important;
+    position: absolute !important;
+    z-index: 0 !important;
+    left: 50% !important;
+    bottom: 0 !important;
+    width: 34px !important;
+    height: 31px !important;
+    border-radius: 50% !important;
+    background: radial-gradient(ellipse, rgba(255,100,25,.52) 0%, rgba(255,145,37,.25) 42%, rgba(255,185,76,0) 75%) !important;
+    filter: blur(4px) !important;
+    transform: translateX(-50%) scale(.9) !important;
+    transform-origin: center bottom !important;
+    animation: goalFlameAura 1.35s ease-in-out infinite !important;
+    pointer-events: none !important;
+  }
+  #page-progress .challenge-progress-meta .streak-flame-icon {
+    color: #FF7026 !important;
+    filter: drop-shadow(0 0 3px rgba(255,111,34,.72)) drop-shadow(0 0 8px rgba(255,98,22,.48)) drop-shadow(0 0 15px rgba(255,157,47,.26)) !important;
+    animation: ironRoomOverlayFlameFlicker 1.55s ease-in-out infinite, goalFlameLight 1.35s ease-in-out infinite !important;
+  }
+  #page-progress .challenge-progress-meta .streak-flame-stat strong { text-shadow: 0 1px 4px rgba(89,36,5,.72), 0 0 8px rgba(255,174,78,.35) !important; }
+  @keyframes goalFlameAura {
+    0%,100% { opacity: .72; transform: translateX(-50%) scale(.86,.9); }
+    48% { opacity: 1; transform: translateX(-50%) scale(1.08,1.14); }
+  }
+  @keyframes goalFlameLight {
+    0%,100% { filter: drop-shadow(0 0 3px rgba(255,111,34,.62)) drop-shadow(0 0 8px rgba(255,98,22,.36)) drop-shadow(0 0 13px rgba(255,157,47,.18)); }
+    48% { filter: drop-shadow(0 0 5px rgba(255,111,34,.92)) drop-shadow(0 0 12px rgba(255,98,22,.66)) drop-shadow(0 0 20px rgba(255,157,47,.38)); }
+  }
+
+  /* Give the closing Iron Room mark a little more breathing room below the Progress content. */
+  .flow-gateway--end { margin-top: 46px !important; margin-bottom: 32px !important; }
+  @media (max-width: 620px) {
+    #page-progress .goal-summary { grid-template-columns: 1fr !important; gap: 12px !important; }
+    #page-progress .goal-edit-button { justify-self: start !important; min-width: 108px !important; }
+    .flow-gateway--end { margin-top: 42px !important; margin-bottom: 34px !important; }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    #page-progress .goal-card #progressGoalForm,
+    #page-progress .goal-summary,
+    #page-progress .goal-edit-button { transition: none !important; animation: none !important; }
+    #page-progress .challenge-progress-meta .streak-flame-stat::before,
+    #page-progress .challenge-progress-meta .streak-flame-icon { animation: none !important; }
+  }
+</style>
+
+
+<style id="iron-room-video-intro">
+  html.iron-room-intro-active,
+  body.iron-room-intro-active {
+    overflow: hidden !important;
+    overscroll-behavior: none !important;
+  }
+  #ironRoomIntro {
+    position: fixed;
+    inset: 0;
+    z-index: 100000;
+    display: grid;
+    place-items: center;
+    width: 100%;
+    min-height: 100vh;
+    min-height: 100dvh;
+    overflow: hidden;
+    background: #030405;
+    opacity: 1;
+    visibility: visible;
+    pointer-events: auto;
+    transition: opacity .38s ease, visibility .38s ease;
+    isolation: isolate;
+  }
+  #ironRoomIntro video {
+    display: block;
+    width: 100%;
+    height: 100%;
+    min-height: 100vh;
+    min-height: 100dvh;
+    object-fit: contain;
+    object-position: center;
+    background: #030405;
+    outline: none;
+  }
+  #ironRoomIntro.is-ending {
+    opacity: 0;
+    visibility: hidden;
+    pointer-events: none;
+  }
+  @media (prefers-reduced-motion: reduce) {
+    #ironRoomIntro { transition: none !important; }
+  }
+</style>
+
 </head>
 <body>
+
+<div id="ironRoomIntro" role="presentation" aria-hidden="true">
+  <video
+    id="ironRoomIntroVideo"
+    autoplay
+    muted
+    playsinline
+    webkit-playsinline
+    preload="auto"
+    disablepictureinpicture
+    controlslist="nodownload noplaybackrate noremoteplayback"
+    tabindex="-1"
+    aria-hidden="true">
+    <source src="./gym_intro_logo.mp4" type="video/mp4" />
+  </video>
+</div>
+<script id="iron-room-video-intro-controller">
+(function () {
+  'use strict';
+  const overlay = document.getElementById('ironRoomIntro');
+  const video = document.getElementById('ironRoomIntroVideo');
+  if (!overlay || !video) return;
+
+  const reducedMotion = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  if (reducedMotion) {
+    overlay.remove();
+    return;
+  }
+
+  let finished = false;
+  let fallbackTimer = 0;
+
+  function finishIntro() {
+    if (finished) return;
+    finished = true;
+    if (fallbackTimer) window.clearTimeout(fallbackTimer);
+    document.documentElement.classList.remove('iron-room-intro-active');
+    document.body.classList.remove('iron-room-intro-active');
+    overlay.classList.add('is-ending');
+    window.setTimeout(function () {
+      if (overlay.parentNode) overlay.remove();
+    }, 420);
+  }
+
+  document.documentElement.classList.add('iron-room-intro-active');
+  document.body.classList.add('iron-room-intro-active');
+  video.addEventListener('ended', finishIntro, { once: true });
+  video.addEventListener('error', finishIntro, { once: true });
+
+  // Never leave the visitor behind a blank overlay if autoplay or loading fails.
+  fallbackTimer = window.setTimeout(finishIntro, 4500);
+
+  const startPlayback = function () {
+    const attempt = video.play();
+    if (attempt && typeof attempt.catch === 'function') attempt.catch(finishIntro);
+  };
+  if (video.readyState >= 2) startPlayback();
+  else video.addEventListener('canplay', startPlayback, { once: true });
+})();
+</script>
+
 <div class="page-transition-loader" id="pageTransitionLoader" aria-hidden="true">
   <div class="page-loader-core">
     <span class="page-loader-ring"></span>
@@ -5659,7 +6415,7 @@ body { background-color: #F5F5F7 !important; color: #1D1D1F !important; }
 <div class="equipment-showroom reveal">
 <div class="equipment-stage">
 <div class="equipment-topbar">
-<span class="equipment-live"><i></i> EQUIPMENT COLLECTION</span>
+<span class="equipment-live"><i></i> EQUIPMENT COLLECTION - WHAT WE HAVE</span>
 </div>
 <div aria-label="The Iron Room gym equipment list" class="equipment-grid" id="equipmentGrid">
 <button aria-pressed="true" class="equipment-item is-active" data-description="Two-tier racks stocked with dumbbells for presses, rows, curls, raises and a wide range of free-weight movements." data-features="Dumbbell pairs|Two-tier storage|Upper &amp; lower body" data-name="Dumbbell Rack" data-number="01" data-type="Free weights" type="button">
@@ -5738,7 +6494,7 @@ body { background-color: #F5F5F7 !important; color: #1D1D1F !important; }
 </div>
 </section><section aria-label="Workout exercises" class="section bp-section reveal" id="trainByBodyPart">
 <div class="container">
-<div class="section-head bodypart-heading reveal"><div><span class="section-kicker">BODY-PART TRAINING</span><h2 class="section-title">TRAIN EVERY <span>ANGLE.</span></h2><p class="section-copy">Choose a muscle group to view its Top 10 exercise reference sheet, then follow the movement cues, set ranges and form notes.</p></div></div>
+<div class="section-head bodypart-heading reveal"><div><span class="section-kicker">BODY-PART TRAINING</span><h2 class="section-title">TRAIN WITH <span>PURPOSE.</span></h2><p class="section-copy">Choose a muscle group to view its Top 10 exercise reference sheet, then follow the movement cues, set ranges and form notes.</p></div></div>
 <div aria-label="Choose a body part" class="bp-grid" id="bpCards"></div>
 <div class="bp-view-wrap">
 <button aria-controls="bpCards" aria-expanded="false" class="glass-btn primary" id="bpViewAll" type="button">View All Body Parts <span class="arrow">↓</span></button>
@@ -5760,39 +6516,66 @@ body { background-color: #F5F5F7 !important; color: #1D1D1F !important; }
 </div><a aria-label="Next: progress" class="flow-gateway flow-gateway--next" data-flow-page="progress" href="#progress"><img class="flow-gateway-next-art" src="./next-button.png" alt="" aria-hidden="true" width="864" height="313" loading="lazy" decoding="async"/></a></div><div aria-label="Personal goals, daily streak and BMI" class="flow-page" data-flow-page="progress" id="page-progress"><section aria-labelledby="progressTitle" class="section progress-section" id="progress">
 <div class="container progress-shell">
 <div class="progress-heading reveal is-visible">
-<span class="section-kicker">YOUR TRAINING</span>
 <h2 class="section-title" id="progressTitle">NVR GIVE UP</h2>
 </div>
 <div class="progress-grid">
 <section aria-labelledby="goalSetupTitle" class="progress-card goal-card">
-<div class="progress-card-heading"><span class="progress-index">01</span><div><span class="progress-overline">PERSONAL SETUP</span><h3 id="goalSetupTitle">Set your goal</h3></div></div>
+<div class="progress-card-heading goal-card-heading"><h3 id="goalSetupTitle">SET YOUR GOAL</h3></div>
 <form class="progress-form" id="progressGoalForm">
 <div class="progress-input-grid">
   <div class="progress-field"><label class="progress-label" for="progressWeight">Current weight (kg)</label><input class="progress-input" id="progressWeight" name="weight" type="number" inputmode="decimal" min="25" max="300" step="0.1" placeholder="e.g. 70" required></div>
   <div class="progress-field"><label class="progress-label" for="progressTargetWeight">Target weight (kg)</label><input class="progress-input" id="progressTargetWeight" name="targetWeight" type="number" inputmode="decimal" min="25" max="300" step="0.1" placeholder="e.g. 75" required></div>
   <div class="progress-field"><label class="progress-label" for="progressHeight">Height (cm)</label><input class="progress-input" id="progressHeight" name="height" type="number" inputmode="numeric" min="100" max="250" step="1" placeholder="e.g. 175" required></div>
 </div>
-<label class="progress-label" for="progressGoal">Your main goal</label>
-<select id="progressGoal" name="goal">
-  <option value="Lose weight">Lose weight</option>
-  <option value="Gain weight">Gain weight</option>
-  <option value="Build muscle" selected>Build muscle</option>
-  <option value="Stay fit">Stay fit</option>
-</select>
-<label class="progress-label" for="progressFrequency">Consistency target</label>
-<select id="progressFrequency" name="targetDays">
-  <option value="30" selected>30 consecutive days</option>
-  <option value="60">60 consecutive days</option>
-  <option value="90">90 consecutive days</option>
-  <option value="365">365 consecutive days</option>
-</select>
+<label class="progress-label" id="progressGoalLabel" for="progressGoalTrigger">Your main goal</label>
+<div class="progress-select-shell" id="progressGoalShell">
+  <select class="progress-native-select" id="progressGoal" name="goal" aria-hidden="true" tabindex="-1">
+    <option value="Lose weight">Lose weight</option>
+    <option value="Gain weight">Gain weight</option>
+    <option value="Build muscle" selected>Build muscle</option>
+    <option value="Stay fit">Stay fit</option>
+  </select>
+  <button class="progress-select-trigger" id="progressGoalTrigger" type="button" aria-haspopup="listbox" aria-expanded="false" aria-controls="progressGoalMenu" aria-labelledby="progressGoalLabel progressGoalDisplay">
+    <span class="progress-select-value" id="progressGoalDisplay">Build muscle</span>
+    <span class="progress-select-chevron" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none"><path d="m6 9 6 6 6-6" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+  </button>
+  <div class="progress-select-menu" id="progressGoalMenu" role="listbox" aria-labelledby="progressGoalLabel" hidden>
+    <button class="progress-select-option" type="button" role="option" data-value="Lose weight" aria-selected="false">Lose weight</button>
+    <button class="progress-select-option" type="button" role="option" data-value="Gain weight" aria-selected="false">Gain weight</button>
+    <button class="progress-select-option" type="button" role="option" data-value="Build muscle" aria-selected="true">Build muscle</button>
+    <button class="progress-select-option" type="button" role="option" data-value="Stay fit" aria-selected="false">Stay fit</button>
+  </div>
+</div>
+<label class="progress-label" id="progressFrequencyLabel" for="progressFrequencyTrigger">Consistency target</label>
+<div class="progress-select-shell" id="progressFrequencyShell">
+  <select class="progress-native-select" id="progressFrequency" name="targetDays" aria-hidden="true" tabindex="-1">
+    <option value="30" selected>30 consecutive days</option>
+    <option value="60">60 consecutive days</option>
+    <option value="90">90 consecutive days</option>
+    <option value="365">365 consecutive days</option>
+  </select>
+  <button class="progress-select-trigger" id="progressFrequencyTrigger" type="button" aria-haspopup="listbox" aria-expanded="false" aria-controls="progressFrequencyMenu" aria-labelledby="progressFrequencyLabel progressFrequencyDisplay">
+    <span class="progress-select-value" id="progressFrequencyDisplay">30 consecutive days</span>
+    <span class="progress-select-chevron" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none"><path d="m6 9 6 6 6-6" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+  </button>
+  <div class="progress-select-menu" id="progressFrequencyMenu" role="listbox" aria-labelledby="progressFrequencyLabel" hidden>
+    <button class="progress-select-option" type="button" role="option" data-value="30" aria-selected="true">30 consecutive days</button>
+    <button class="progress-select-option" type="button" role="option" data-value="60" aria-selected="false">60 consecutive days</button>
+    <button class="progress-select-option" type="button" role="option" data-value="90" aria-selected="false">90 consecutive days</button>
+    <button class="progress-select-option" type="button" role="option" data-value="365" aria-selected="false">365 consecutive days</button>
+  </div>
+</div>
 <button class="glass-btn primary progress-save" type="submit">Save my goal <span class="arrow">↗</span></button>
-<p aria-live="polite" class="progress-status" id="progressGoalStatus" role="status">Add your measurements and choose a goal.</p>
+<button class="goal-cancel-button" id="goalCancelButton" type="button" hidden>Cancel editing</button>
+<p aria-live="polite" class="progress-status" id="progressGoalStatus" role="status"></p>
 </form>
-<div class="goal-summary" hidden="" id="goalSummary">
-<span class="goal-summary-label">YOUR GOAL</span>
-<strong id="goalSummaryText">Build strength</strong>
-<span id="frequencySummary">30-day consistency target</span>
+<div class="goal-summary" hidden="" id="goalSummary" aria-live="polite">
+  <div class="goal-summary-content">
+    <span class="goal-summary-label">YOUR GOAL</span>
+    <strong id="goalSummaryText">Build muscle</strong>
+    <span id="frequencySummary">70 kg current · 75 kg target · 175 cm · 30-day commitment</span>
+  </div>
+  <button class="goal-edit-button" id="goalEditButton" type="button" aria-controls="progressGoalForm" aria-expanded="false">Edit goal <span aria-hidden="true">↗</span></button>
 </div>
 <div class="weight-progress" id="weightProgress" hidden>
   <div class="weight-progress-heading">
@@ -5810,22 +6593,31 @@ body { background-color: #F5F5F7 !important; color: #1D1D1F !important; }
 </div>
 </section>
 <section aria-labelledby="streakTitle" class="progress-card streak-card">
-<div class="progress-card-heading"><span class="progress-index">02</span><div><span class="progress-overline">CONSISTENCY TRACKER</span><h3 id="streakTitle">Daily streak</h3></div></div>
+<div class="progress-card-heading"><span class="progress-index">02</span><div><span class="progress-overline">CONSISTENCY TRACKER</span><h3 id="streakTitle">Your streak</h3></div></div>
 <div class="challenge-progress">
-  <div class="challenge-progress-top"><div><span>YOUR COMMITMENT</span><strong id="targetDaysValue">30 DAYS</strong></div><span class="challenge-progress-count" id="targetDaysCount">0 / 30 days</span></div>
+  <div class="challenge-progress-top">
+    <div class="challenge-progress-label"><span>YOUR COMMITMENT</span><strong id="targetDaysValue">30 DAYS</strong></div>
+    <div class="challenge-progress-meta">
+      <div class="streak-numbers">
+        <div class="streak-flame-stat" aria-label="Current workout streak">
+          <strong id="currentStreak">0</strong>
+          <svg class="streak-flame-icon" viewBox="0 0 32 36" aria-hidden="true" focusable="false">
+            <path d="M18.7 2.5c.8 5.5-3.1 7.5-1.7 11.1 1-1.2 2-2.6 2.1-4.3 4.1 3.4 6.2 7.2 5.2 12.1-.9 4.7-4.1 8-8.5 8-5.1 0-8.9-3.7-8.9-8.6 0-4.1 2.4-7.5 6-10.6.2 3.2 1.1 4.4 2.3 5.2C15 10.6 17.6 7.5 18.7 2.5Z" fill="currentColor"/>
+            <path d="M16.1 19c1.9 1.8 2.5 3.3 1.7 5.2-.6 1.3-1.7 2.1-3 2.1-1.7 0-3-1.3-3-3.1 0-1.4.8-2.5 2-3.7.1 1 .5 1.4 1 1.7.2-.9.7-1.6 1.3-2.2Z" fill="#FFF4E7"/>
+          </svg>
+        </div>
+      </div>
+      <span class="challenge-progress-count" id="targetDaysCount">0 / 30 days</span>
+    </div>
+  </div>
   <div class="challenge-progress-track"><span id="targetDaysFill"></span></div>
   <p id="targetDaysMessage">One day at a time. Keep your streak alive.</p>
 </div>
-<div class="streak-numbers">
-<div><strong id="currentStreak">0</strong><span>DAY STREAK</span></div>
-<div class="streak-divider"></div>
-<div><strong id="bestStreak">0</strong><span>BEST STREAK</span></div>
-</div>
 <div aria-label="Last seven days of workout check-ins" class="streak-week" id="streakWeek"></div>
-<div class="weekly-progress"><div><span>THIS WEEK</span><strong id="weeklyCount">0 / 3</strong></div><div class="weekly-progress-track"><span id="weeklyProgressFill"></span></div></div>
+<div class="weekly-progress"><div><span>THIS WEEK</span><strong id="weeklyCount">0 / 7</strong></div><div class="weekly-progress-track"><span id="weeklyProgressFill"></span></div></div>
 <p class="streak-message" id="streakMessage">Your streak starts with one logged workout.</p>
 <button class="glass-btn primary liquid-glass streak-log" disabled="" id="logWorkoutBtn" type="button">Log today's workout <span class="arrow">↗</span></button>
-<p class="streak-footnote">Miss a day and the current streak resets. Your best streak stays saved on this device.</p>
+<p class="streak-footnote">Miss a day and your current run resets. Your workout check-ins stay saved on this device.</p>
 </section>
 </div>
 <div class="progress-bmi-layout">
@@ -5901,39 +6693,23 @@ body { background-color: #F5F5F7 !important; color: #1D1D1F !important; }
 <details><summary>What are the gym opening hours?</summary><p>The listed club timings are 5:00 AM to 9:00 PM. Call the club to confirm before visiting on a special day.</p></details>
 </div>
 </div>
-</section><div class="founder-credit" aria-label="Website creator">
-  <span class="founder-credit-kicker">FOUNDER / CREATOR</span>
-  <strong>ASHISH SONI</strong>
-  <a href="tel:+916266312233">NO. 6266312233</a>
-  <span class="founder-credit-note">DEMO WEBSITE</span>
-</div></div></main>
-<dialog aria-labelledby="adminDialogTitle" class="admin-access" id="adminAccess">
-<div class="admin-dialog-frame">
-<button aria-label="Close admin panel" class="admin-dialog-close" id="adminClose" type="button">×</button>
-<div class="admin-panel">
-<form class="admin-login" id="adminLoginForm">
-<div class="admin-panel-heading"><span class="admin-kicker">PRIVATE AREA</span><strong id="adminDialogTitle">Membership rate control</strong></div>
-<div class="admin-fields">
-<label>Email<input autocomplete="username" id="adminEmail" placeholder="Admin email" required="" type="email"/></label>
-<label>Password<input autocomplete="current-password" id="adminPassword" placeholder="Admin password" required="" type="password"/></label>
-</div>
-<button class="glass-btn primary" type="submit">Unlock pricing <span class="arrow">↗</span></button>
-<p aria-live="polite" class="admin-status" id="adminStatus" role="status"></p>
-</form>
-<div class="admin-editor" hidden="" id="adminEditor">
-<div class="admin-panel-heading"><span class="admin-kicker">PRICING CONTROL</span><strong>Set membership fees</strong></div>
-<div class="admin-fields admin-price-fields">
-<label>1 day plan (₹)<input id="adminDayPrice" inputmode="numeric" min="1" placeholder="Enter rate" required="" step="1" type="number"/></label>
-<label>1 month plan (₹)<input id="adminMonthPrice" inputmode="numeric" min="1" placeholder="Enter rate" required="" step="1" type="number"/></label>
-<label>1 year plan (₹)<input id="adminYearPrice" inputmode="numeric" min="1" placeholder="Enter rate" required="" step="1" type="number"/></label>
-</div>
-<div class="admin-actions"><button class="glass-btn primary" id="savePrices" type="button">Download prices.json</button><button class="glass-btn" id="adminLogout" type="button">Log out</button></div>
-<p aria-live="polite" class="admin-status" id="priceSaveStatus" role="status"></p>
-<p class="admin-warning">To publish rates for everyone: download prices.json, replace the existing file in your GitHub repository, then commit changes. The website reads this shared file automatically.</p>
-</div>
-</div>
-</div>
-</dialog>
+</section><aside class="creator-demo-card" aria-label="Website creator and demo enquiry">
+  <div class="creator-demo-header">
+    <div class="creator-demo-identity">
+      <span class="creator-demo-label">CREATOR</span>
+      <strong>Ashish Soni</strong>
+    </div>
+    <a class="creator-demo-number" href="tel:+916266312233"><span>NO.</span><strong>6266312233</strong></a>
+  </div>
+  <div class="creator-demo-divider" aria-hidden="true"></div>
+  <div class="creator-demo-content">
+    <span class="creator-demo-badge">DEMO WEBSITE</span>
+    <p class="creator-demo-lead">This is a demo website by Ashish Soni. Want a website like this for your gym or club? DM now.</p>
+    <p class="creator-demo-copy">We can customise it to match your ideas, preferences and brand style.</p>
+    <a class="creator-demo-action" href="https://wa.me/916266312233" target="_blank" rel="noopener">Message on WhatsApp <span aria-hidden="true">↗</span></a>
+  </div>
+</aside></div></main>
+
 <script>
     (function () {
       const header = document.getElementById('siteHeader');
@@ -6505,54 +7281,7 @@ body { background-color: #F5F5F7 !important; color: #1D1D1F !important; }
   observed.forEach(item => observer.observe(item.target));
 })();
 </script>
-<script>
-(function () {
-  'use strict';
-  const logo = document.getElementById('headerBrand');
-  const adminDialog = document.getElementById('adminAccess');
-  const closeButton = document.getElementById('adminClose');
-  if (!logo || !adminDialog) return;
 
-  let tapCount = 0;
-  let resetTimer = 0;
-  function openAdminPanel() {
-    try {
-      if (typeof adminDialog.showModal === 'function') {
-        if (!adminDialog.open) adminDialog.showModal();
-      } else {
-        adminDialog.setAttribute('open', '');
-        adminDialog.classList.add('admin-fallback-open');
-      }
-      const email = document.getElementById('adminEmail');
-      if (email) window.setTimeout(function () { email.focus({ preventScroll: true }); }, 80);
-    } catch (error) {
-      adminDialog.setAttribute('open', '');
-      adminDialog.classList.add('admin-fallback-open');
-    }
-  }
-  logo.addEventListener('click', function (event) {
-    event.preventDefault();
-    tapCount += 1;
-    window.clearTimeout(resetTimer);
-    if (tapCount >= 3) {
-      tapCount = 0;
-      openAdminPanel();
-      return;
-    }
-    resetTimer = window.setTimeout(function () { tapCount = 0; }, 1500);
-  });
-  if (closeButton) closeButton.addEventListener('click', function () {
-    if (typeof adminDialog.close === 'function') adminDialog.close();
-    else { adminDialog.removeAttribute('open'); adminDialog.classList.remove('admin-fallback-open'); }
-  });
-  adminDialog.addEventListener('click', function (event) {
-    if (event.target === adminDialog) {
-      if (typeof adminDialog.close === 'function') adminDialog.close();
-      else { adminDialog.removeAttribute('open'); adminDialog.classList.remove('admin-fallback-open'); }
-    }
-  });
-})();
-</script>
 <script>
 (function () {
   'use strict';
@@ -6565,19 +7294,6 @@ body { background-color: #F5F5F7 !important; color: #1D1D1F !important; }
   const discountDay = document.getElementById('discountDay');
   const discountMonth = document.getElementById('discountMonth');
   const discountYear = document.getElementById('discountYear');
-  const loginForm = document.getElementById('adminLoginForm');
-  const editor = document.getElementById('adminEditor');
-  const status = document.getElementById('adminStatus');
-  const saveStatus = document.getElementById('priceSaveStatus');
-  const emailInput = document.getElementById('adminEmail');
-  const passwordInput = document.getElementById('adminPassword');
-  const dayInput = document.getElementById('adminDayPrice');
-  const monthInput = document.getElementById('adminMonthPrice');
-  const yearInput = document.getElementById('adminYearPrice');
-  const adminEmail = 'ashishhsonii76@gmail.com';
-  const passwordSalt = 'MaharudraFitnessClub2026::';
-  const passwordDigest = 'd737b7341c04eaca9cd870db45e57c6a607c393d4dd94fd1fd910c31c036fdab';
-  let currentPrices = Object.assign({}, defaultPrices);
 
   function normalizePrices(parsed) {
     if (!parsed || typeof parsed !== 'object') throw new Error('Invalid prices.json format.');
@@ -6615,11 +7331,10 @@ body { background-color: #F5F5F7 !important; color: #1D1D1F !important; }
   }
   function renderPrices(prices) {
     const safe = normalizePrices(prices);
-    currentPrices = safe;
     dayOutput.textContent = money(safe.day);
     monthOutput.textContent = money(safe.month);
     yearOutput.textContent = money(safe.year);
-    setSaving(discountDay, safe.day, safe.day, 'Set by club admin');
+    setSaving(discountDay, safe.day, safe.day, 'Base reference rate');
     setSaving(discountMonth, safe.month, safe.day * 30, 'Discount calculated from day rate');
     setSaving(discountYear, safe.year, safe.day * 365, 'Discount calculated from day rate');
   }
@@ -6638,71 +7353,6 @@ body { background-color: #F5F5F7 !important; color: #1D1D1F !important; }
     }
   }
   loadSharedPrices();
-
-  async function digestPassword(password) {
-    if (!window.crypto || !window.crypto.subtle || !window.TextEncoder) {
-      throw new Error('Admin sign-in needs a secure HTTPS connection.');
-    }
-    const bytes = new TextEncoder().encode(password + passwordSalt);
-    const digest = await window.crypto.subtle.digest('SHA-256', bytes);
-    return Array.from(new Uint8Array(digest)).map(function (byte) { return byte.toString(16).padStart(2, '0'); }).join('');
-  }
-  function loadEditorPrices() {
-    dayInput.value = currentPrices.day;
-    monthInput.value = currentPrices.month;
-    yearInput.value = currentPrices.year;
-  }
-  loginForm.addEventListener('submit', async function (event) {
-    event.preventDefault();
-    status.textContent = 'Checking access…';
-    try {
-      const email = String(emailInput.value || '').trim().toLowerCase();
-      const digest = await digestPassword(passwordInput.value || '');
-      if (email !== adminEmail || digest !== passwordDigest) {
-        status.textContent = 'Email or password is incorrect.';
-        passwordInput.value = '';
-        return;
-      }
-      status.textContent = '';
-      loginForm.hidden = true;
-      editor.hidden = false;
-      loadEditorPrices();
-      passwordInput.value = '';
-    } catch (error) {
-      status.textContent = error && error.message ? error.message : 'Unable to verify admin access.';
-    }
-  });
-  document.getElementById('savePrices').addEventListener('click', function () {
-    const values = [dayInput, monthInput, yearInput].map(function (input) { return Number(input.value); });
-    if (values.some(function (value) { return !Number.isSafeInteger(value) || value <= 0 || value > 10000000; })) {
-      saveStatus.textContent = 'Please enter a valid whole-number amount for all three plans.';
-      return;
-    }
-    const prices = { day: values[0], month: values[1], year: values[2] };
-    const json = JSON.stringify(prices, null, 2) + '\n';
-    try {
-      const blob = new Blob([json], { type: 'application/json;charset=utf-8' });
-      const url = URL.createObjectURL(blob);
-      const link = document.createElement('a');
-      link.href = url;
-      link.download = 'prices.json';
-      document.body.appendChild(link);
-      link.click();
-      link.remove();
-      window.setTimeout(function () { URL.revokeObjectURL(url); }, 1000);
-      renderPrices(prices);
-      saveStatus.textContent = 'prices.json downloaded. Replace the repository file and commit it to publish these rates for everyone.';
-    } catch (error) {
-      saveStatus.textContent = 'Could not create prices.json. Please try again.';
-    }
-  });
-  document.getElementById('adminLogout').addEventListener('click', function () {
-    editor.hidden = true;
-    loginForm.hidden = false;
-    loginForm.reset();
-    saveStatus.textContent = '';
-    status.textContent = 'Admin session closed.';
-  });
 
   const equipmentButton = document.getElementById('equipmentToggle');
   const equipmentShowroom = document.querySelector('.equipment-showroom');
@@ -8113,12 +8763,20 @@ body { background-color: #F5F5F7 !important; color: #1D1D1F !important; }
       document.body.classList.add('bp-modal-open');
       requestAnimationFrame(() => closeButton.focus({preventScroll:true}));
     }
-    function closePart() {
-      if (modalLayer.hidden) return;
+    function closePart(restoreFocus = true) {
+      // Always release the page scroll lock, even if the overlay was hidden by a page switch.
       modalLayer.hidden = true;
       document.body.classList.remove('bp-modal-open');
-      if (previousFocus && typeof previousFocus.focus === 'function') previousFocus.focus({preventScroll:true});
+      if (restoreFocus && previousFocus && typeof previousFocus.focus === 'function') {
+        previousFocus.focus({preventScroll:true});
+      } else if (document.activeElement && typeof document.activeElement.blur === 'function') {
+        document.activeElement.blur();
+      }
+      previousFocus = null;
     }
+
+    // The page controller calls this before hiding the Train page or moving to another section.
+    window.__ironRoomCloseTrainingGuide = () => closePart(false);
 
     cardsRoot.addEventListener('click', event => {
       const card = event.target.closest('.bp-card');
@@ -8229,6 +8887,15 @@ body { background-color: #F5F5F7 !important; color: #1D1D1F !important; }
     const opts = options || {};
     const page = pageMap[pageName];
     if (!page) return;
+
+    // A training guide can be open while the fixed bottom dock is used.
+    // Close it before the Train page is hidden so body overflow is always restored.
+    if (typeof window.__ironRoomCloseTrainingGuide === 'function') {
+      window.__ironRoomCloseTrainingGuide();
+    } else {
+      document.body.classList.remove('bp-modal-open');
+    }
+
     const changed = pageName !== activePage;
     activePage = pageName;
 
@@ -8392,6 +9059,9 @@ body { background-color: #F5F5F7 !important; color: #1D1D1F !important; }
   /* Goal preferences and day-by-day self-reported workout streak stay local to this browser. */
   const STORAGE_KEY = 'ironRoomProgress.v1';
   const goalForm = document.getElementById('progressGoalForm');
+  const goalEditButton = document.getElementById('goalEditButton');
+  const goalCancelButton = document.getElementById('goalCancelButton');
+  let goalEditing = false;
   const goalSelect = document.getElementById('progressGoal');
   const weightInput = document.getElementById('progressWeight');
   const heightInput = document.getElementById('progressHeight');
@@ -8422,6 +9092,109 @@ body { background-color: #F5F5F7 !important; color: #1D1D1F !important; }
   const streakMessage = document.getElementById('streakMessage');
   const logWorkout = document.getElementById('logWorkoutBtn');
   let progressData = { goal:'Build muscle', weightKg:'', targetWeightKg:'', initialWeightKg:'', heightCm:'', targetDays:30, frequency:3, planSaved:false, currentStreak:0, bestStreak:0, lastCheckIn:null, checkIns:[], weightHistory:[] };
+
+  // Branded dropdowns keep the form values in native selects while replacing
+  // the browser's plain black-and-white option popup with an accessible glass menu.
+  function setupProgressGlassSelect(selectId, triggerId, displayId, menuId, shellId) {
+    const select = document.getElementById(selectId);
+    const trigger = document.getElementById(triggerId);
+    const display = document.getElementById(displayId);
+    const menu = document.getElementById(menuId);
+    const shell = document.getElementById(shellId);
+    if (!select || !trigger || !display || !menu || !shell) return null;
+
+    const options = Array.from(menu.querySelectorAll('.progress-select-option'));
+    function close(focusTrigger) {
+      shell.classList.remove('is-open');
+      menu.hidden = true;
+      trigger.setAttribute('aria-expanded', 'false');
+      if (focusTrigger) trigger.focus({ preventScroll: true });
+    }
+    function sync() {
+      const selected = select.options[select.selectedIndex];
+      if (selected) display.textContent = selected.textContent.trim();
+      options.forEach(option => {
+        const active = option.dataset.value === select.value;
+        option.setAttribute('aria-selected', String(active));
+        option.classList.toggle('is-selected', active);
+      });
+    }
+    function open() {
+      document.querySelectorAll('.progress-select-shell.is-open').forEach(other => {
+        if (other !== shell) {
+          other.classList.remove('is-open');
+          const otherMenu = other.querySelector('.progress-select-menu');
+          const otherTrigger = other.querySelector('.progress-select-trigger');
+          if (otherMenu) otherMenu.hidden = true;
+          if (otherTrigger) otherTrigger.setAttribute('aria-expanded', 'false');
+        }
+      });
+      shell.classList.add('is-open');
+      menu.hidden = false;
+      trigger.setAttribute('aria-expanded', 'true');
+      const selectedOption = options.find(option => option.dataset.value === select.value) || options[0];
+      if (selectedOption) selectedOption.focus({ preventScroll: true });
+    }
+    trigger.addEventListener('click', () => {
+      if (shell.classList.contains('is-open')) close(false);
+      else open();
+    });
+    trigger.addEventListener('keydown', event => {
+      if (event.key === 'ArrowDown' || event.key === 'ArrowUp') {
+        event.preventDefault();
+        open();
+      }
+    });
+    options.forEach((option, index) => {
+      option.addEventListener('click', () => {
+        select.value = option.dataset.value;
+        select.dispatchEvent(new Event('change', { bubbles: true }));
+        sync();
+        close(true);
+      });
+      option.addEventListener('keydown', event => {
+        if (event.key === 'Escape') {
+          event.preventDefault();
+          close(true);
+          return;
+        }
+        if (event.key === 'ArrowDown' || event.key === 'ArrowUp') {
+          event.preventDefault();
+          const direction = event.key === 'ArrowDown' ? 1 : -1;
+          options[(index + direction + options.length) % options.length].focus();
+        }
+        if (event.key === 'Home') { event.preventDefault(); options[0].focus(); }
+        if (event.key === 'End') { event.preventDefault(); options[options.length - 1].focus(); }
+      });
+    });
+    select.addEventListener('change', sync);
+    sync();
+    return { sync, close: () => close(false) };
+  }
+
+  const goalGlassSelect = setupProgressGlassSelect('progressGoal', 'progressGoalTrigger', 'progressGoalDisplay', 'progressGoalMenu', 'progressGoalShell');
+  const frequencyGlassSelect = setupProgressGlassSelect('progressFrequency', 'progressFrequencyTrigger', 'progressFrequencyDisplay', 'progressFrequencyMenu', 'progressFrequencyShell');
+  document.addEventListener('click', event => {
+    if (!event.target.closest('.progress-select-shell')) {
+      document.querySelectorAll('.progress-select-shell.is-open').forEach(shell => {
+        shell.classList.remove('is-open');
+        const menu = shell.querySelector('.progress-select-menu');
+        const trigger = shell.querySelector('.progress-select-trigger');
+        if (menu) menu.hidden = true;
+        if (trigger) trigger.setAttribute('aria-expanded', 'false');
+      });
+    }
+  });
+  document.addEventListener('keydown', event => {
+    if (event.key !== 'Escape') return;
+    document.querySelectorAll('.progress-select-shell.is-open').forEach(shell => {
+      shell.classList.remove('is-open');
+      const menu = shell.querySelector('.progress-select-menu');
+      const trigger = shell.querySelector('.progress-select-trigger');
+      if (menu) menu.hidden = true;
+      if (trigger) trigger.setAttribute('aria-expanded', 'false');
+    });
+  });
 
   function loadProgress() {
     try {
@@ -8483,11 +9256,24 @@ body { background-color: #F5F5F7 !important; color: #1D1D1F !important; }
     const today = localDateKey(new Date());
     const liveStreak = currentStreakValue(today);
     const targetDays = [30,60,90,365].includes(Number(progressData.targetDays)) ? Number(progressData.targetDays) : 30;
+    const goalIsFolded = !!progressData.planSaved && !goalEditing;
+    if (goalForm) {
+      goalForm.classList.toggle('is-folded', goalIsFolded);
+      goalForm.inert = goalIsFolded;
+      goalForm.setAttribute('aria-hidden', String(goalIsFolded));
+    }
+    if (goalSummary) goalSummary.hidden = !progressData.planSaved || goalEditing;
+    if (goalEditButton) goalEditButton.setAttribute('aria-expanded', String(goalEditing));
+    if (goalCancelButton) goalCancelButton.hidden = !progressData.planSaved || !goalEditing;
+    const goalCard = goalForm && goalForm.closest('.goal-card');
+    if (goalCard) goalCard.classList.toggle('is-saved', goalIsFolded);
     if (goalSelect) goalSelect.value = progressData.goal || 'Build muscle';
     if (weightInput && progressData.weightKg !== '') weightInput.value = String(progressData.weightKg);
     if (targetWeightInput && progressData.targetWeightKg !== '') targetWeightInput.value = String(progressData.targetWeightKg);
     if (heightInput && progressData.heightCm !== '') heightInput.value = String(progressData.heightCm);
     if (frequencySelect) frequencySelect.value = String(targetDays);
+    if (goalGlassSelect) goalGlassSelect.sync();
+    if (frequencyGlassSelect) frequencyGlassSelect.sync();
     if (currentStreakNode) currentStreakNode.textContent = String(liveStreak);
     if (bestStreakNode) bestStreakNode.textContent = String(Number(progressData.bestStreak || 0));
 
@@ -8495,16 +9281,16 @@ body { background-color: #F5F5F7 !important; color: #1D1D1F !important; }
     const monday = new Date(todayDate); monday.setDate(todayDate.getDate() - ((todayDate.getDay()+6)%7));
     const mondayKey = localDateKey(monday);
     const sessionsThisWeek = (Array.isArray(progressData.checkIns) ? progressData.checkIns : []).filter(key => daysBetween(mondayKey,key) >= 0 && daysBetween(mondayKey,key) <= 6).length;
-    const weeklyTarget = Math.max(1, Number(progressData.frequency || 3));
+    const weeklyTarget = 7;
     if (weeklyCount) weeklyCount.textContent = Math.min(sessionsThisWeek,weeklyTarget) + ' / ' + weeklyTarget;
     if (weeklyProgressFill) weeklyProgressFill.style.width = (Math.min(100,sessionsThisWeek / weeklyTarget * 100)) + '%';
 
     if (goalSummary && progressData.planSaved) {
-      goalSummary.hidden = false;
       goalSummaryText.textContent = progressData.goal;
       const metricBits = [];
       if (progressData.weightKg !== '' && Number(progressData.weightKg) > 0) metricBits.push(Number(progressData.weightKg) + ' kg current');
       if (progressData.targetWeightKg !== '' && Number(progressData.targetWeightKg) > 0) metricBits.push(Number(progressData.targetWeightKg) + ' kg target');
+      if (progressData.heightCm !== '' && Number(progressData.heightCm) > 0) metricBits.push(Number(progressData.heightCm) + ' cm');
       metricBits.push(targetDays + '-day commitment');
       if (frequencySummary) frequencySummary.textContent = metricBits.join(' · ');
       if (goalStatus) goalStatus.textContent = 'Your plan is saved on this device.';
@@ -8545,7 +9331,7 @@ body { background-color: #F5F5F7 !important; color: #1D1D1F !important; }
       logWorkout.innerHTML = loggedToday ? 'Today’s workout logged <span class="arrow">✓</span>' : 'Log today’s workout <span class="arrow">↗</span>';
     }
     if (streakMessage) {
-      if (progressData.lastCheckIn === today) streakMessage.textContent = 'You showed up today. Come back tomorrow to keep the streak alive.';
+      if (progressData.lastCheckIn === today) streakMessage.textContent = '';
       else if (progressData.lastCheckIn && daysBetween(progressData.lastCheckIn,today) > 1) streakMessage.textContent = 'A day was missed, so the current streak has reset. Start a new one today.';
       else if (liveStreak > 0) streakMessage.textContent = 'You’re on a ' + liveStreak + '-day run. Keep the rhythm going.';
       else streakMessage.textContent = progressData.planSaved ? 'Your next check-in starts a fresh streak.' : 'Save your personal goal first, then log your workout each day.';
@@ -8555,6 +9341,24 @@ body { background-color: #F5F5F7 !important; color: #1D1D1F !important; }
 
   loadProgress();
   renderProgress();
+
+  if (goalEditButton) goalEditButton.addEventListener('click', () => {
+    goalEditing = true;
+    renderProgress();
+    // Deliberately keep focus on the Edit button; do not auto-focus an input.
+  });
+  if (goalCancelButton) goalCancelButton.addEventListener('click', () => {
+    if (goalForm) goalForm.classList.add('goal-no-layout-transition');
+    goalEditing = false;
+    renderProgress();
+    // Avoid animating max-height frame-by-frame on a long form. Expand once,
+    // then restore the normal saved/edit transition after the paint completes.
+    if (goalForm) {
+      requestAnimationFrame(() => requestAnimationFrame(() => {
+        goalForm.classList.remove('goal-no-layout-transition');
+      }));
+    }
+  });
 
   if (goalForm) goalForm.addEventListener('submit', event => {
     event.preventDefault();
@@ -8575,6 +9379,7 @@ body { background-color: #F5F5F7 !important; color: #1D1D1F !important; }
     progressData.weightHistory.push({ date:localDateKey(new Date()), weightKg:weightValue });
     progressData.weightHistory = progressData.weightHistory.slice(-365);
     progressData.planSaved = true;
+    goalEditing = false;
     const bmiHeight = document.getElementById('bmiHeight');
     const bmiWeight = document.getElementById('bmiWeight');
     if (bmiHeight) bmiHeight.value = String(heightValue);
