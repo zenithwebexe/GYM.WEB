@@ -3920,31 +3920,74 @@ body::before { display: none !important; }
 </style>
 
 <style id="iron-room-requested-final-fixes">
-/* Premium, clearly differentiated 3D anatomy panels for each body-part card. */
-.bp-card-visual { background-color: #211b17; }
-.body-atlas {
-  position: relative;
+/* Individual body-part images from the repository (no embedded image payloads). */
+.bp-card-visual {
+  position: relative !important;
+  overflow: hidden !important;
+  background: #eee5da !important;
+}
+.bp-card-visual::before,
+.bp-card-visual::after { display: none !important; }
+.bp-card-image {
+  position: absolute;
+  inset: 0;
   z-index: 1;
   display: block;
-  flex: 0 0 auto;
-  width: min(100%, 190px);
+  width: 100%;
   height: 100%;
-  background-image: url("./body-muscle-atlas.webp");
-  background-repeat: no-repeat;
-  background-size: 400% 200%;
-  filter: saturate(.9) contrast(1.045) brightness(.94);
-  transition: transform .28s ease;
-  transform: translateZ(0);
+  padding: 3px;
+  object-fit: contain;
+  object-position: center;
+  background: #eee5da;
+  transition: transform .35s ease;
 }
-.body-atlas-chest     { background-position: 0% 0%; }
-.body-atlas-back      { background-position: 33.333333% 0%; }
-.body-atlas-shoulders { background-position: 66.666667% 0%; }
-.body-atlas-biceps    { background-position: 100% 0%; }
-.body-atlas-triceps   { background-position: 0% 100%; }
-.body-atlas-legs      { background-position: 33.333333% 100%; }
-.body-atlas-core      { background-position: 66.666667% 100%; }
-.body-atlas-glutes    { background-position: 100% 100%; }
-.bp-card:hover .body-atlas { transform: translateY(-2px) scale(1.035); }
+.bp-card:hover .bp-card-image { transform: scale(1.035); }
+.bp-card-visual-fallback {
+  display: none;
+  position: relative;
+  z-index: 1;
+  width: 100%;
+  height: 100%;
+  place-items: center;
+  color: #253745;
+  font: 800 18px var(--font-body);
+  letter-spacing: .08em;
+  text-transform: uppercase;
+}
+.bp-card-image[hidden] { display: none !important; }
+.bp-card-image-missing .bp-card-visual-fallback { display: grid; }
+.bp-guide-sheet {
+  margin: 0 0 18px;
+  overflow: hidden;
+  border: 1px solid rgba(29,29,31,.12);
+  border-radius: 16px;
+  background: #eee5da;
+  box-shadow: 0 8px 24px rgba(29,29,31,.06);
+}
+.bp-guide-sheet[hidden] { display: none !important; }
+.bp-guide-image {
+  display: block;
+  width: 100%;
+  max-height: 620px;
+  height: auto;
+  object-fit: contain;
+  object-position: center;
+  background: #eee5da;
+}
+.bp-guide-sheet figcaption {
+  padding: 10px 14px;
+  border-top: 1px solid rgba(29,29,31,.08);
+  color: #253745;
+  background: #fff;
+  font: 800 9px var(--font-body);
+  letter-spacing: .14em;
+  text-align: center;
+}
+@media (max-width:760px) {
+  .bp-card-image { padding: 2px; }
+  .bp-guide-sheet { margin-bottom: 14px; border-radius: 13px; }
+  .bp-guide-image { max-height: 460px; }
+}
 
 /* Touch browsers may retain :hover after a dock tap. On touch screens,
    only aria-current represents the selected dock item. Desktop hover stays intact. */
@@ -5676,7 +5719,7 @@ body { background-color: #F5F5F7 !important; color: #1D1D1F !important; }
 </div>
 </section><section aria-label="Workout exercises" class="section bp-section reveal" id="trainByBodyPart">
 <div class="container">
-<div class="section-head bodypart-heading reveal"><div><span class="section-kicker">BODY-PART TRAINING</span><h2 class="section-title">TRAIN EVERY <span>ANGLE.</span></h2></div></div>
+<div class="section-head bodypart-heading reveal"><div><span class="section-kicker">BODY-PART TRAINING</span><h2 class="section-title">TRAIN EVERY <span>ANGLE.</span></h2><p class="section-copy">Choose a muscle group to view its Top 10 exercise reference sheet, then follow the movement cues, set ranges and form notes.</p></div></div>
 <div aria-label="Choose a body part" class="bp-grid" id="bpCards"></div>
 <div class="bp-view-wrap">
 <button aria-controls="bpCards" aria-expanded="false" class="glass-btn primary" id="bpViewAll" type="button">View All Body Parts <span class="arrow">↓</span></button>
@@ -5693,7 +5736,7 @@ body { background-color: #F5F5F7 !important; color: #1D1D1F !important; }
 <button aria-label="Close training guide" class="bp-close" id="bpClose" type="button">×</button>
 </header>
 <div class="bp-dialog-content" id="bpModalContent"></div>
-<footer class="bp-dialog-footer">Injured or new to training? Ask a trainer first.</footer>
+<footer class="bp-dialog-footer">Use a controlled range and a manageable load. Stop if you feel sharp pain, and ask a qualified trainer to check your form.</footer>
 </section>
 </div><a aria-label="Next: progress" class="flow-gateway flow-gateway--next" data-flow-page="progress" href="#progress"><img class="flow-gateway-next-art" src="./next-button.png" alt="" aria-hidden="true" width="864" height="313" loading="lazy" decoding="async"/></a></div><div aria-label="Personal goals, daily streak and BMI" class="flow-page" data-flow-page="progress" id="page-progress"><section aria-labelledby="progressTitle" class="section progress-section" id="progress">
 <div class="container progress-shell">
@@ -6663,55 +6706,1307 @@ body { background-color: #F5F5F7 !important; color: #1D1D1F !important; }
   'use strict';
 
   const BODY_PARTS = [
-    { number:'01', name:'Chest', muscles:'Pectoralis major, pectoralis minor and front deltoids', exercises:[
-      { name:'Dumbbell Bench Press', equipment:'Pair of dumbbells + flat bench', prescription:'3 × 8–12 reps', steps:['Lie on a flat bench with both feet planted.','Hold dumbbells above your chest with wrists straight.','Lower slowly until your elbows are near torso level.','Press upward smoothly without forcefully locking your elbows.'], mistake:'Flaring the elbows excessively or bouncing the weights.', tip:'Start light and keep your shoulder blades supported against the bench.' },
-      { name:'Machine Chest Press', equipment:'Chest press machine', prescription:'3 × 10–12 reps', steps:['Adjust the seat so the handles line up around mid-chest.','Sit with your back supported and feet planted.','Press the handles forward smoothly.','Return slowly without letting the weights drop.'], mistake:'Shrugging the shoulders or lifting the back off the pad.', tip:'Choose a load that lets you control both directions.' },
-      { name:'Incline Dumbbell Press', equipment:'Dumbbells + adjustable incline bench', prescription:'3 × 8–10 reps', steps:['Set the bench to a modest incline.','Hold dumbbells above the upper chest.','Lower both weights under control.','Press upward while keeping your feet planted.'], mistake:'Setting the bench too steep and turning it into a shoulder press.', tip:'A moderate incline is a comfortable starting point.' },
-      { name:'Cable Chest Fly', equipment:'Cable machine', prescription:'2–3 × 12–15 reps', steps:['Set both pulleys around chest height.','Stand steadily with a slight bend in your elbows.','Bring your hands together in a controlled arc.','Return slowly without letting the cables pull your shoulders back.'], mistake:'Repeatedly bending and straightening the elbows like a press.', tip:'Use a light load and focus on a smooth arc.' }
-    ]},
-    { number:'02', name:'Back', muscles:'Latissimus dorsi, rhomboids, trapezius and spinal erectors', exercises:[
-      { name:'Lat Pulldown', equipment:'Lat pulldown cable machine', prescription:'3 × 8–12 reps', steps:['Adjust the thigh pad so your legs stay secure.','Take a comfortable overhand grip on the bar.','Pull the bar toward your upper chest by driving elbows down.','Allow the bar to return slowly overhead.'], mistake:'Pulling behind the neck or using excessive momentum.', tip:'Keep your chest lifted and torso almost upright.' },
-      { name:'Seated Cable Row', equipment:'Seated cable row machine', prescription:'3 × 10–12 reps', steps:['Sit upright with knees slightly bent.','Hold the handle with arms extended.','Pull toward your lower ribs with elbows moving back.','Return without rounding your back.'], mistake:'Rocking the torso backward and forward.', tip:'Keep your torso steady and move the shoulder blades smoothly.' },
-      { name:'One-Arm Dumbbell Row', equipment:'Dumbbell + workout bench', prescription:'3 × 10 reps / side', steps:['Place one hand and same-side knee on a bench.','Keep your back neutral and the other foot grounded.','Pull the dumbbell toward your hip.','Lower slowly and repeat on the other side.'], mistake:'Rotating your torso or jerking the dumbbell.', tip:'Think about moving your elbow toward your back pocket.' },
-      { name:'Straight-Arm Cable Pulldown', equipment:'High cable pulley + straight bar', prescription:'2–3 × 12–15 reps', steps:['Attach a straight bar to a high pulley.','Stand facing the machine with a slight hip hinge.','Keep elbows softly bent and pull the bar toward your thighs.','Return overhead slowly.'], mistake:'Bending the elbows excessively and turning it into a pushdown.', tip:'Maintain the same slight elbow bend throughout.' }
-    ]},
-    { number:'03', name:'Shoulders', muscles:'Anterior, lateral and posterior deltoids; upper trapezius', exercises:[
-      { name:'Seated Dumbbell Shoulder Press', equipment:'Dumbbells + seated bench', prescription:'3 × 8–10 reps', steps:['Sit with your back supported and feet planted.','Hold dumbbells around shoulder height.','Press the weights overhead in a controlled path.','Lower slowly back to shoulder height.'], mistake:'Arching the lower back excessively.', tip:'Keep ribs comfortably down and start with manageable weights.' },
-      { name:'Dumbbell Lateral Raise', equipment:'Pair of light dumbbells', prescription:'3 × 12–15 reps', steps:['Stand upright with dumbbells beside your thighs.','Keep a soft bend in both elbows.','Raise arms outward toward shoulder height.','Lower slowly without swinging.'], mistake:'Using momentum or shrugging toward the ears.', tip:'Use lighter weights and lead with your elbows.' },
-      { name:'Cable Face Pull', equipment:'Cable machine + rope attachment', prescription:'2–3 × 12–15 reps', steps:['Set the pulley around face height.','Hold the rope and step back slightly.','Pull toward your forehead with elbows moving outward.','Return slowly with a stable torso.'], mistake:'Leaning backward to move the weight.', tip:'Finish with hands near the sides of your face.' },
-      { name:'Reverse Pec Deck', equipment:'Reverse fly machine', prescription:'3 × 12–15 reps', steps:['Adjust the seat and handles comfortably.','Face the machine pad with chest supported.','Move both arms outward and backward.','Return slowly without letting the weights crash.'], mistake:'Shrugging or overextending the arms.', tip:'Keep your chest against the pad.' }
-    ]},
-    { number:'04', name:'Biceps', muscles:'Biceps brachii, brachialis and brachioradialis', exercises:[
-      { name:'Alternating Dumbbell Curl', equipment:'Pair of dumbbells', prescription:'3 × 10–12 reps', steps:['Stand upright with dumbbells beside your thighs.','Keep elbows close to your torso.','Curl one dumbbell toward your shoulder.','Lower slowly and alternate arms.'], mistake:'Swinging the torso to lift a heavy dumbbell.', tip:'Keep upper arms steady and control the lowering phase.' },
-      { name:'Hammer Curl', equipment:'Pair of dumbbells', prescription:'3 × 10–12 reps', steps:['Stand tall with palms facing inward.','Keep elbows close to your sides.','Curl the dumbbells without rotating your wrists.','Lower under control.'], mistake:'Moving elbows forward or swinging the weights.', tip:'Maintain a neutral grip throughout.' },
-      { name:'Cable Biceps Curl', equipment:'Low cable pulley + straight bar', prescription:'3 × 12 reps', steps:['Attach a straight bar to a low pulley.','Stand upright with elbows near your sides.','Curl the bar toward your chest.','Return slowly while controlling the cable.'], mistake:'Leaning backward or moving the shoulders.', tip:'Stand steadily and use a manageable weight.' },
-      { name:'Standing Barbell Curl', equipment:'Barbell', prescription:'3 × 8–12 reps', steps:['Stand with feet around hip-width apart.','Hold the bar with a comfortable underhand grip.','Curl toward your chest with elbows close.','Lower until arms are comfortably extended.'], mistake:'Using back momentum to lift the bar.', tip:'Keep the torso quiet and wrists steady.' }
-    ]},
-    { number:'05', name:'Triceps', muscles:'Long, lateral and medial heads of triceps brachii', exercises:[
-      { name:'Rope Triceps Pushdown', equipment:'Cable machine + rope attachment', prescription:'3 × 10–12 reps', steps:['Attach a rope to a high pulley.','Stand upright with elbows beside your torso.','Push the rope down until arms extend comfortably.','Return slowly without letting elbows drift.'], mistake:'Moving upper arms forward and backward.', tip:'Keep elbows close to your sides.' },
-      { name:'Overhead Dumbbell Extension', equipment:'Single dumbbell', prescription:'3 × 10–12 reps', steps:['Hold one dumbbell securely with both hands.','Raise it overhead in a stable stance.','Bend elbows to lower the weight behind your head.','Extend elbows to return to the start.'], mistake:'Arching the lower back or flaring elbows excessively.', tip:'Use a manageable weight and keep your torso stable.' },
-      { name:'Close-Grip Push-Up', equipment:'Bodyweight', prescription:'3 × 6–12 reps', steps:['Place hands slightly narrower than shoulder width.','Keep your body in a straight line.','Lower your chest under control.','Push through your palms to return.'], mistake:'Letting hips sag or bringing hands extremely close.', tip:'Elevate your hands on a stable bench to make it easier.' },
-      { name:'Lying Dumbbell Triceps Extension', equipment:'Dumbbells + flat bench', prescription:'3 × 10–12 reps', steps:['Lie on a flat bench with dumbbells above chest.','Keep upper arms relatively still.','Bend elbows and lower weights beside your head.','Extend elbows to bring weights back up.'], mistake:'Moving upper arms excessively or lowering too quickly.', tip:'Start light and maintain control near your head.' }
-    ]},
-    { number:'06', name:'Legs', muscles:'Quadriceps, hamstrings, adductors and calf muscles', exercises:[
-      { name:'Goblet Squat', equipment:'Single dumbbell', prescription:'3 × 10–12 reps', steps:['Hold one dumbbell close to your chest.','Stand with feet around shoulder width.','Bend hips and knees while keeping heels grounded.','Push through your feet to stand upright.'], mistake:'Lifting heels or allowing knees to collapse inward.', tip:'Use a comfortable depth and keep the dumbbell close.' },
-      { name:'Leg Press', equipment:'Leg press machine', prescription:'3 × 10–12 reps', steps:['Adjust the seat and support your back.','Place feet comfortably on the platform.','Lower under control within a comfortable range.','Press up while keeping a slight knee bend.'], mistake:'Forcefully locking knees or rounding the lower back.', tip:'Keep hips supported against the seat.' },
-      { name:'Leg Extension', equipment:'Leg extension machine', prescription:'3 × 12–15 reps', steps:['Adjust the seat and roller pad for your lower legs.','Sit with your back supported.','Extend knees smoothly until legs are comfortably straight.','Lower the pad slowly.'], mistake:'Swinging the legs or using excessive weight.', tip:'Use a controlled tempo rather than chasing the heaviest stack.' },
-      { name:'Seated Leg Curl', equipment:'Seated leg curl machine', prescription:'3 × 10–12 reps', steps:['Adjust seat and leg pads to fit.','Keep your back against the support.','Curl heels down and back smoothly.','Return slowly to the starting position.'], mistake:'Lifting hips or using momentum.', tip:'Avoid bouncing at either end of the movement.' }
-    ]},
-    { number:'07', name:'Core', muscles:'Rectus abdominis, transverse abdominis and obliques', exercises:[
-      { name:'Forearm Plank', equipment:'Bodyweight', prescription:'3 × 20–40 sec', steps:['Place forearms down with elbows below shoulders.','Extend legs and support yourself on your toes.','Keep your body in a straight line.','Breathe steadily while holding.'], mistake:'Letting the lower back sag or hips rise too high.', tip:'Start with short holds while maintaining alignment.' },
-      { name:'Dead Bug', equipment:'Bodyweight + exercise mat', prescription:'3 × 8–10 / side', steps:['Lie on your back with arms pointing upward.','Raise legs with hips and knees bent around 90 degrees.','Slowly lower opposite arm and leg.','Return and alternate sides.'], mistake:'Allowing the lower back to arch away from the floor.', tip:'Use a smaller range if you cannot keep the torso steady.' },
-      { name:'Cable Crunch', equipment:'High cable pulley + rope', prescription:'3 × 12–15 reps', steps:['Kneel facing the cable while holding the rope.','Position hands beside your head.','Curl upper torso downward using your abdominals.','Return slowly without pulling with your arms.'], mistake:'Turning it into a hip hinge or pulling with the hands.', tip:'Think about bringing your rib cage toward your pelvis.' },
-      { name:'Reverse Crunch', equipment:'Bodyweight + exercise mat', prescription:'3 × 10–15 reps', steps:['Lie back with knees bent and feet raised.','Keep arms relaxed beside your body.','Curl pelvis gently off the floor toward your rib cage.','Lower slowly without swinging legs.'], mistake:'Using momentum to throw knees toward the chest.', tip:'Keep the movement small and controlled.' }
-    ]},
-    { number:'08', name:'Glutes', muscles:'Gluteus maximus, gluteus medius and gluteus minimus', exercises:[
-      { name:'Barbell Hip Thrust', equipment:'Barbell + padded bench', prescription:'3 × 8–12 reps', steps:['Sit with upper back supported by a stable bench.','Position a padded barbell across your hips.','Drive through your feet to lift your hips.','Finish with torso and thighs aligned, then lower slowly.'], mistake:'Overarching the lower back at the top.', tip:'Keep ribs down and pause briefly at the top.' },
-      { name:'Bodyweight Glute Bridge', equipment:'Bodyweight + exercise mat', prescription:'3 × 12–15 reps', steps:['Lie on your back with knees bent and feet flat.','Place arms comfortably beside your body.','Drive through feet to lift your hips.','Lower slowly to the floor.'], mistake:'Pushing through the lower back instead of extending the hips.', tip:'Keep feet a comfortable distance from your hips.' },
-      { name:'Cable Glute Kickback', equipment:'Cable machine + ankle attachment', prescription:'3 × 12 / side', steps:['Attach an ankle strap to a low pulley.','Stand facing the machine and hold it for support.','Move one leg backward without twisting your torso.','Return slowly and repeat on the other side.'], mistake:'Arching the lower back or swinging the leg.', tip:'Use a light load and keep your pelvis facing forward.' },
-      { name:'Dumbbell Romanian Deadlift', equipment:'Pair of dumbbells', prescription:'3 × 10–12 reps', steps:['Stand with dumbbells in front of your thighs.','Keep a slight knee bend and neutral back.','Push hips backward while lowering dumbbells along your legs.','Drive hips forward to return to standing.'], mistake:'Rounding the back or bending knees too much.', tip:'Move from the hips and stop at a comfortable hamstring stretch.' }
-    ]}
-  ];
+  {
+    "number": "01",
+    "name": "Chest",
+    "key": "chest",
+    "muscles": "Pectoralis major and minor, with anterior deltoids assisting",
+    "cardImage": "./body-parts/chest.webp",
+    "guideImage": "./exercise-guides/chest-top-10.webp",
+    "exercises": [
+      {
+        "name": "Barbell Bench Press",
+        "equipment": "Barbell + flat bench",
+        "prescription": "3 × 6–10 reps",
+        "steps": [
+          "Set your eyes under the bar, plant both feet and keep your upper back braced against the bench.",
+          "Unrack with straight wrists and lower the bar toward the lower-to-mid chest.",
+          "Keep forearms close to vertical, then press the bar up without bouncing it off your chest."
+        ],
+        "mistake": "Bouncing the bar, flaring the elbows excessively or losing foot contact.",
+        "tip": "Keep the shoulder blades gently retracted and use a spotter for challenging sets."
+      },
+      {
+        "name": "Incline Dumbbell Press",
+        "equipment": "Dumbbells + incline bench",
+        "prescription": "3 × 8–12 reps",
+        "steps": [
+          "Set the bench to a low-to-moderate incline and plant your feet.",
+          "Start with the dumbbells above the upper chest, wrists stacked over elbows.",
+          "Lower until you feel a comfortable chest stretch, then press up smoothly."
+        ],
+        "mistake": "Setting the bench too steep or allowing the dumbbells to drift far behind the wrists.",
+        "tip": "Keep the incline modest so the upper chest—not only the shoulders—does the work."
+      },
+      {
+        "name": "Decline Barbell Press",
+        "equipment": "Barbell + decline bench",
+        "prescription": "3 × 8–10 reps",
+        "steps": [
+          "Secure your legs in the bench supports and brace your upper back.",
+          "Lower the bar toward the lower chest with elbows tracking comfortably.",
+          "Press back to the start while keeping your hips supported on the bench."
+        ],
+        "mistake": "Letting the shoulders roll forward or bouncing the bar at the bottom.",
+        "tip": "Use a spotter and choose a load you can lower under full control."
+      },
+      {
+        "name": "Machine Chest Press",
+        "equipment": "Chest press machine",
+        "prescription": "3 × 10–12 reps",
+        "steps": [
+          "Adjust the seat so handles line up around mid-chest.",
+          "Keep your back supported and press the handles forward.",
+          "Pause briefly before returning slowly without letting the stack slam."
+        ],
+        "mistake": "Shrugging toward the ears or allowing the shoulders to lift off the pad.",
+        "tip": "Set the range so elbows do not travel far behind your torso."
+      },
+      {
+        "name": "Flat Dumbbell Fly",
+        "equipment": "Dumbbells + flat bench",
+        "prescription": "2–3 × 10–15 reps",
+        "steps": [
+          "Lie on the bench with dumbbells above the chest and a soft elbow bend.",
+          "Open the arms in a wide arc until you reach a comfortable stretch.",
+          "Bring the dumbbells together using the same arc without clanking them."
+        ],
+        "mistake": "Using heavy dumbbells or turning the movement into a deep shoulder stretch.",
+        "tip": "Keep the elbow angle almost fixed and use a lighter load than your press."
+      },
+      {
+        "name": "Cable Crossover",
+        "equipment": "Cable station + handles",
+        "prescription": "3 × 12–15 reps",
+        "steps": [
+          "Set pulleys around shoulder height and step into a stable split stance.",
+          "Bring the handles forward in a smooth arc while keeping a soft elbow bend.",
+          "Squeeze the chest briefly, then let the arms open under control."
+        ],
+        "mistake": "Leaning your whole body into the movement or bending and straightening the elbows.",
+        "tip": "Keep your rib cage stacked over your pelvis and move only through the shoulders."
+      },
+      {
+        "name": "Incline Cable Fly",
+        "equipment": "Cable station + low pulleys",
+        "prescription": "2–3 × 12–15 reps",
+        "steps": [
+          "Set both pulleys low and stand centered with a slight forward lean.",
+          "Sweep the handles upward and inward toward upper-chest height.",
+          "Return slowly until you feel a mild stretch across the chest."
+        ],
+        "mistake": "Using momentum or allowing the shoulders to roll forward at the finish.",
+        "tip": "Think “up and in”; keep the same soft bend in your elbows throughout."
+      },
+      {
+        "name": "Pec Deck Fly",
+        "equipment": "Pec deck machine",
+        "prescription": "3 × 10–15 reps",
+        "steps": [
+          "Adjust the seat so upper arms are level with the mid-chest.",
+          "Bring the pads or handles together in front of you.",
+          "Open the arms slowly until you feel a comfortable stretch."
+        ],
+        "mistake": "Letting the machine pull the arms too far behind the body.",
+        "tip": "Keep your chest against the support and pause without forcing the stretch."
+      },
+      {
+        "name": "Assisted Chest Dip",
+        "equipment": "Dip station / assisted dip machine",
+        "prescription": "3 × 6–10 reps",
+        "steps": [
+          "Grip the bars and support your body with shoulders away from your ears.",
+          "Lean the torso slightly forward and bend elbows to a comfortable depth.",
+          "Press through the hands to return without snapping the elbows straight."
+        ],
+        "mistake": "Dropping too deep, shrugging or swinging the legs.",
+        "tip": "Use assistance as needed and stop the descent before shoulder discomfort."
+      },
+      {
+        "name": "Push-Up",
+        "equipment": "Bodyweight + floor or bench",
+        "prescription": "3 × 8–15 reps",
+        "steps": [
+          "Place hands slightly wider than shoulder width and brace the whole body.",
+          "Lower chest between the hands while elbows track diagonally back.",
+          "Push the floor away and finish with hips and shoulders rising together."
+        ],
+        "mistake": "Sagging the hips, flaring elbows straight sideways or shortening every rep.",
+        "tip": "Use an incline to keep every repetition controlled and full-range."
+      }
+    ]
+  },
+  {
+    "number": "02",
+    "name": "Back",
+    "key": "back",
+    "muscles": "Latissimus dorsi, rhomboids, trapezius and spinal erectors",
+    "cardImage": "./body-parts/back.webp",
+    "guideImage": "./exercise-guides/back-top-10.webp",
+    "exercises": [
+      {
+        "name": "Pull-Up",
+        "equipment": "Pull-up bar",
+        "prescription": "3 × 5–10 reps",
+        "steps": [
+          "Start from a controlled hang with hands just wider than shoulder width.",
+          "Brace your trunk and drive elbows down as you lift your chest toward the bar.",
+          "Lower smoothly until arms are extended without dropping into the shoulders."
+        ],
+        "mistake": "Kipping, craning the neck over the bar or cutting the lowering phase short.",
+        "tip": "Use an assisted machine or band until you can control the full range."
+      },
+      {
+        "name": "Lat Pulldown",
+        "equipment": "Lat pulldown machine",
+        "prescription": "3 × 8–12 reps",
+        "steps": [
+          "Set the thigh pad firmly and take a comfortable overhand grip.",
+          "Lean back only slightly and pull the bar toward the upper chest by driving elbows down.",
+          "Let the bar rise slowly until the lats lengthen without shrugging."
+        ],
+        "mistake": "Pulling behind the neck or rocking the torso to move the weight.",
+        "tip": "Keep the same torso angle and think of bringing elbows toward your ribs."
+      },
+      {
+        "name": "Barbell Bent-Over Row",
+        "equipment": "Barbell",
+        "prescription": "3 × 6–10 reps",
+        "steps": [
+          "Hinge at the hips with knees soft and spine neutral.",
+          "Pull the bar toward the lower ribs while keeping the torso still.",
+          "Lower until arms extend and repeat without standing up between reps."
+        ],
+        "mistake": "Rounding the lower back or jerking the torso to start each rep.",
+        "tip": "Brace before every pull; reduce the load if your back position changes."
+      },
+      {
+        "name": "Seated Cable Row",
+        "equipment": "Low cable row station",
+        "prescription": "3 × 10–12 reps",
+        "steps": [
+          "Sit tall with knees softly bent and arms extended toward the cable.",
+          "Pull the handle toward your lower ribs, guiding elbows close to your sides.",
+          "Reach forward slowly without rounding your lower back."
+        ],
+        "mistake": "Rocking far backward or turning the finish into a shrug.",
+        "tip": "Move your shoulder blades with the arms while keeping your torso quiet."
+      },
+      {
+        "name": "One-Arm Dumbbell Row",
+        "equipment": "Dumbbell + bench",
+        "prescription": "3 × 8–12 / side",
+        "steps": [
+          "Support one hand on a bench and stagger your feet for balance.",
+          "Keep your back neutral and row the dumbbell toward your hip.",
+          "Lower until the shoulder blade reaches forward naturally; switch sides."
+        ],
+        "mistake": "Rotating the torso or pulling the dumbbell toward the shoulder.",
+        "tip": "Imagine pulling your elbow toward your back pocket."
+      },
+      {
+        "name": "Chest-Supported Row",
+        "equipment": "Incline bench + dumbbells",
+        "prescription": "3 × 10–12 reps",
+        "steps": [
+          "Set an incline bench and lie chest-down with feet firmly planted.",
+          "Row the dumbbells toward your lower ribs without lifting your chest.",
+          "Lower slowly until arms are extended beneath the shoulders."
+        ],
+        "mistake": "Lifting the chest off the pad or shrugging at the top.",
+        "tip": "Let the bench remove lower-back momentum so the upper back does the work."
+      },
+      {
+        "name": "T-Bar Row",
+        "equipment": "T-bar row machine / landmine",
+        "prescription": "3 × 8–12 reps",
+        "steps": [
+          "Stand on the platform and hinge with a neutral spine.",
+          "Pull the handle toward your torso while keeping elbows close or moderately out.",
+          "Lower the weight slowly without letting plates touch down abruptly."
+        ],
+        "mistake": "Rounding the back or using a sharp hip thrust to lift the load.",
+        "tip": "Choose a stance that lets you keep your chest supported by strong bracing."
+      },
+      {
+        "name": "Neutral-Grip Pulldown",
+        "equipment": "Cable pulldown + neutral handle",
+        "prescription": "3 × 10–12 reps",
+        "steps": [
+          "Secure your thighs and take the parallel handles with a firm grip.",
+          "Pull elbows down toward your sides until the handle reaches upper chest level.",
+          "Return overhead slowly while maintaining a tall torso."
+        ],
+        "mistake": "Turning the movement into a heavy backward lean.",
+        "tip": "Keep wrists neutral and pause briefly when elbows reach your sides."
+      },
+      {
+        "name": "Straight-Arm Pulldown",
+        "equipment": "High cable pulley + straight bar",
+        "prescription": "2–3 × 12–15 reps",
+        "steps": [
+          "Face the high pulley and hinge slightly at the hips with elbows softly bent.",
+          "Sweep the bar down toward your thighs without changing the elbow angle.",
+          "Allow the bar to travel up slowly while keeping ribs controlled."
+        ],
+        "mistake": "Bending the elbows to turn it into a triceps pushdown.",
+        "tip": "Think of drawing a wide arc from shoulder level to your pockets."
+      },
+      {
+        "name": "Back Extension",
+        "equipment": "45-degree back extension bench",
+        "prescription": "2–3 × 10–15 reps",
+        "steps": [
+          "Position the pad below the hip crease and brace your trunk.",
+          "Lower from the hips while keeping a neutral spine.",
+          "Raise until your body forms a straight line; do not lean beyond it."
+        ],
+        "mistake": "Overextending the back at the top or rounding through the movement.",
+        "tip": "Move through the hips and finish tall—not hyperextended."
+      }
+    ]
+  },
+  {
+    "number": "03",
+    "name": "Shoulders",
+    "key": "shoulders",
+    "muscles": "Anterior, lateral and posterior deltoids, with upper trapezius assisting",
+    "cardImage": "./body-parts/shoulders.webp",
+    "guideImage": "./exercise-guides/shoulders-top-10.webp",
+    "exercises": [
+      {
+        "name": "Seated Dumbbell Shoulder Press",
+        "equipment": "Dumbbells + seated bench",
+        "prescription": "3 × 8–10 reps",
+        "steps": [
+          "Sit with back supported, feet planted and dumbbells at shoulder height.",
+          "Press overhead in a comfortable path while keeping ribs stacked.",
+          "Lower until elbows return just below shoulder level."
+        ],
+        "mistake": "Arching the lower back or forcing the elbows too far behind the torso.",
+        "tip": "Use a backrest and stop the range before the shoulders pinch."
+      },
+      {
+        "name": "Standing Barbell Overhead Press",
+        "equipment": "Barbell + rack",
+        "prescription": "3 × 6–10 reps",
+        "steps": [
+          "Set the bar at upper-chest height and grip just outside shoulder width.",
+          "Brace glutes and abdomen, then press the bar overhead close to your face.",
+          "Move your head through once the bar passes and lower with control."
+        ],
+        "mistake": "Excessive backbend or allowing the bar to drift far in front.",
+        "tip": "Squeeze glutes and keep the bar path close to your mid-foot."
+      },
+      {
+        "name": "Dumbbell Lateral Raise",
+        "equipment": "Light dumbbells",
+        "prescription": "3 × 12–15 reps",
+        "steps": [
+          "Stand tall with dumbbells beside your thighs and elbows softly bent.",
+          "Raise arms out to the sides to about shoulder height.",
+          "Lower slowly without swinging the torso."
+        ],
+        "mistake": "Shrugging hard or using momentum to lift heavy weights.",
+        "tip": "Lead with elbows and choose a load you can pause with."
+      },
+      {
+        "name": "Single-Arm Cable Lateral Raise",
+        "equipment": "Low cable + single handle",
+        "prescription": "3 × 12–15 / side",
+        "steps": [
+          "Stand side-on to a low pulley and hold the handle with the far hand.",
+          "Raise the arm out and slightly forward until near shoulder height.",
+          "Lower slowly while keeping your torso still."
+        ],
+        "mistake": "Leaning away from the cable or raising the hand far above the shoulder.",
+        "tip": "Keep tension through the full arc and avoid shrugging."
+      },
+      {
+        "name": "Reverse Pec Deck",
+        "equipment": "Reverse fly machine",
+        "prescription": "3 × 12–15 reps",
+        "steps": [
+          "Face the machine pad and adjust handles around shoulder height.",
+          "Open the arms outward by moving from the rear shoulders.",
+          "Return slowly without letting the weight stack crash."
+        ],
+        "mistake": "Bending the elbows excessively or pulling with the upper traps.",
+        "tip": "Keep a soft, steady elbow bend and chest against the pad."
+      },
+      {
+        "name": "Cable Face Pull",
+        "equipment": "Cable + rope attachment",
+        "prescription": "2–3 × 12–15 reps",
+        "steps": [
+          "Set the pulley around face height and hold the rope with thumbs back.",
+          "Pull toward your forehead while elbows travel outward.",
+          "Return slowly with shoulders relaxed."
+        ],
+        "mistake": "Leaning backward or pulling the rope toward the chest.",
+        "tip": "Finish with hands beside the temples and avoid shrugging."
+      },
+      {
+        "name": "Arnold Press",
+        "equipment": "Dumbbells + bench",
+        "prescription": "3 × 8–10 reps",
+        "steps": [
+          "Start seated with dumbbells in front of shoulders and palms facing you.",
+          "Rotate palms outward as you press overhead smoothly.",
+          "Reverse the rotation as you lower to the start."
+        ],
+        "mistake": "Using momentum or forcing a painful rotation at the shoulder.",
+        "tip": "Use a light load and keep the range comfortable."
+      },
+      {
+        "name": "Rear-Delt Cable Fly",
+        "equipment": "Cable station + handles",
+        "prescription": "2–3 × 12–15 reps",
+        "steps": [
+          "Set pulleys around shoulder height and cross the handles in front.",
+          "Open arms outward with a soft elbow bend, keeping chest lifted.",
+          "Return slowly until hands cross lightly in front."
+        ],
+        "mistake": "Turning it into a heavy row by bending the elbows.",
+        "tip": "Keep the elbow angle steady and focus on the back of the shoulders."
+      },
+      {
+        "name": "Lean-Away Lateral Raise",
+        "equipment": "Low cable + handle",
+        "prescription": "2–3 × 12–15 / side",
+        "steps": [
+          "Hold a stable post and lean slightly away from a low cable.",
+          "Raise the outside arm along a smooth arc to shoulder height.",
+          "Lower slowly while maintaining the lean and a steady torso."
+        ],
+        "mistake": "Twisting the torso or letting the shoulder roll forward.",
+        "tip": "Keep the shoulder down and use light, continuous cable tension."
+      },
+      {
+        "name": "Dumbbell Front Raise",
+        "equipment": "Light dumbbells",
+        "prescription": "2–3 × 10–12 reps",
+        "steps": [
+          "Stand tall with dumbbells in front of your thighs and palms facing inward.",
+          "Raise one or both arms to shoulder height without leaning back.",
+          "Lower slowly to the start."
+        ],
+        "mistake": "Swinging the weights or lifting far above shoulder level.",
+        "tip": "Use a light load; front delts already work during many pressing movements."
+      }
+    ]
+  },
+  {
+    "number": "04",
+    "name": "Biceps",
+    "key": "biceps",
+    "muscles": "Biceps brachii, brachialis and brachioradialis",
+    "cardImage": "./body-parts/biceps.webp",
+    "guideImage": "./exercise-guides/biceps-top-10.webp",
+    "exercises": [
+      {
+        "name": "EZ-Bar Curl",
+        "equipment": "EZ-bar",
+        "prescription": "3 × 8–12 reps",
+        "steps": [
+          "Stand tall with an underhand grip on the angled sections.",
+          "Keep elbows close and curl the bar toward your shoulders.",
+          "Lower until arms are comfortably extended without swinging."
+        ],
+        "mistake": "Rocking the torso or letting elbows travel far forward.",
+        "tip": "Keep the wrists aligned with the forearms and control the lowering."
+      },
+      {
+        "name": "Alternating Dumbbell Curl",
+        "equipment": "Pair of dumbbells",
+        "prescription": "3 × 10–12 reps",
+        "steps": [
+          "Stand with arms by your sides and palms facing forward.",
+          "Curl one dumbbell while keeping the upper arm close to your torso.",
+          "Lower fully under control, then alternate sides."
+        ],
+        "mistake": "Leaning back or rotating the shoulder to lift the weight.",
+        "tip": "Keep your upper arm quiet; only the forearm should move."
+      },
+      {
+        "name": "Incline Dumbbell Curl",
+        "equipment": "Dumbbells + incline bench",
+        "prescription": "3 × 10–12 reps",
+        "steps": [
+          "Set the bench to a moderate incline and let arms hang naturally.",
+          "Curl both dumbbells without moving your upper arms forward.",
+          "Lower slowly to a comfortable stretch."
+        ],
+        "mistake": "Using a heavy load that pulls the shoulders forward.",
+        "tip": "Start lighter than standing curls and avoid forcing the bottom stretch."
+      },
+      {
+        "name": "Preacher Curl",
+        "equipment": "Preacher bench + EZ-bar or machine",
+        "prescription": "3 × 10–12 reps",
+        "steps": [
+          "Adjust the pad so your upper arms rest comfortably on it.",
+          "Curl the handle upward without lifting elbows from the pad.",
+          "Lower slowly and stop before the elbows lock painfully."
+        ],
+        "mistake": "Dropping into the bottom or lifting the upper arms off the pad.",
+        "tip": "Use a controlled range and keep tension through the lower half."
+      },
+      {
+        "name": "Hammer Curl",
+        "equipment": "Pair of dumbbells",
+        "prescription": "3 × 10–12 reps",
+        "steps": [
+          "Stand with palms facing each other and wrists straight.",
+          "Curl the dumbbells toward your shoulders without rotating the grip.",
+          "Lower slowly with elbows close to your sides."
+        ],
+        "mistake": "Swinging the weights or bending wrists inward.",
+        "tip": "Keep the neutral grip throughout to involve the brachialis and forearm."
+      },
+      {
+        "name": "Cable Biceps Curl",
+        "equipment": "Low cable + straight bar",
+        "prescription": "3 × 12–15 reps",
+        "steps": [
+          "Stand facing the low pulley with elbows beside your torso.",
+          "Curl the bar toward your chest while keeping shoulders still.",
+          "Extend arms slowly without letting the cable pull you forward."
+        ],
+        "mistake": "Leaning backward or allowing elbows to drift away from the ribs.",
+        "tip": "Step back enough to keep cable tension at the bottom."
+      },
+      {
+        "name": "Concentration Curl",
+        "equipment": "Dumbbell + bench",
+        "prescription": "2–3 × 10–12 / side",
+        "steps": [
+          "Sit with feet wide and brace the working elbow against the inner thigh.",
+          "Curl the dumbbell toward the shoulder without moving the upper arm.",
+          "Lower slowly until the elbow is comfortably extended."
+        ],
+        "mistake": "Using the shoulder to swing the dumbbell or rushing the lowering.",
+        "tip": "Keep the elbow anchored and pause briefly at the top."
+      },
+      {
+        "name": "Spider Curl",
+        "equipment": "Incline bench + EZ-bar or dumbbells",
+        "prescription": "3 × 10–12 reps",
+        "steps": [
+          "Lie chest-down on a steep incline bench with arms hanging.",
+          "Curl the weight toward your shoulders while upper arms stay vertical.",
+          "Lower slowly to full comfortable extension."
+        ],
+        "mistake": "Lifting the chest or letting elbows swing backward.",
+        "tip": "Keep your chest on the pad and use a strict, lighter curl."
+      },
+      {
+        "name": "Reverse Curl",
+        "equipment": "EZ-bar or straight bar",
+        "prescription": "2–3 × 10–12 reps",
+        "steps": [
+          "Hold the bar overhand with hands around shoulder width.",
+          "Curl upward while keeping wrists straight and elbows near your sides.",
+          "Lower slowly without letting shoulders roll forward."
+        ],
+        "mistake": "Bending the wrists or using body momentum.",
+        "tip": "Use less weight than a regular curl; keep the grip firm."
+      },
+      {
+        "name": "Chin-Up",
+        "equipment": "Pull-up bar",
+        "prescription": "3 × 5–8 reps",
+        "steps": [
+          "Grip the bar underhand at about shoulder width.",
+          "Brace your body and pull until your chin clears the bar.",
+          "Lower slowly to a controlled hang."
+        ],
+        "mistake": "Kicking the legs or shortening the descent.",
+        "tip": "Use assistance when needed and keep the shoulders away from the ears."
+      }
+    ]
+  },
+  {
+    "number": "05",
+    "name": "Triceps",
+    "key": "triceps",
+    "muscles": "Long, lateral and medial heads of triceps brachii",
+    "cardImage": "./body-parts/triceps.webp",
+    "guideImage": "./exercise-guides/triceps-top-10.webp",
+    "exercises": [
+      {
+        "name": "Rope Triceps Pushdown",
+        "equipment": "High cable + rope",
+        "prescription": "3 × 10–12 reps",
+        "steps": [
+          "Stand facing the pulley with elbows close to your sides.",
+          "Push the rope down until elbows extend comfortably.",
+          "Separate the rope slightly, then return slowly."
+        ],
+        "mistake": "Moving the upper arms or leaning your body weight onto the rope.",
+        "tip": "Keep shoulders relaxed and let only the elbows hinge."
+      },
+      {
+        "name": "Straight-Bar Pushdown",
+        "equipment": "High cable + straight bar",
+        "prescription": "3 × 10–12 reps",
+        "steps": [
+          "Take the bar with a comfortable overhand grip and stand tall.",
+          "Extend elbows to bring the bar toward your thighs.",
+          "Return until forearms are near parallel without elbows drifting."
+        ],
+        "mistake": "Allowing elbows to flare or shoulders to roll forward.",
+        "tip": "Pin elbows beside your ribs and keep wrists straight."
+      },
+      {
+        "name": "Overhead Cable Extension",
+        "equipment": "Cable + rope",
+        "prescription": "3 × 10–12 reps",
+        "steps": [
+          "Face away from a low-to-mid pulley and hold the rope overhead.",
+          "Keep upper arms near your ears and bend elbows to lower the rope behind your head.",
+          "Extend elbows to return without arching the lower back."
+        ],
+        "mistake": "Flaring ribs or moving the upper arms throughout the rep.",
+        "tip": "Brace your abdomen and use a load that keeps elbows steady."
+      },
+      {
+        "name": "Overhead Dumbbell Extension",
+        "equipment": "Single dumbbell",
+        "prescription": "3 × 10–12 reps",
+        "steps": [
+          "Hold one dumbbell securely with both hands overhead.",
+          "Bend elbows to lower it behind your head while upper arms stay mostly still.",
+          "Extend elbows smoothly to the starting position."
+        ],
+        "mistake": "Arching the lower back or dropping the weight too low.",
+        "tip": "Keep ribs down and choose a comfortable range."
+      },
+      {
+        "name": "EZ-Bar Skull Crusher",
+        "equipment": "EZ-bar + flat bench",
+        "prescription": "3 × 8–12 reps",
+        "steps": [
+          "Lie on a bench and hold the EZ-bar above your shoulders.",
+          "Bend elbows to lower the bar toward the forehead or just behind it.",
+          "Extend elbows to bring the bar back above the shoulders."
+        ],
+        "mistake": "Letting elbows flare widely or moving the shoulders to complete reps.",
+        "tip": "Start light and lower the bar under control with a spotter nearby."
+      },
+      {
+        "name": "Close-Grip Bench Press",
+        "equipment": "Barbell + flat bench",
+        "prescription": "3 × 6–10 reps",
+        "steps": [
+          "Lie with hands just inside shoulder width and feet planted.",
+          "Lower the bar toward the lower chest with elbows tracking close.",
+          "Press up while keeping wrists stacked and shoulders supported."
+        ],
+        "mistake": "Using an extremely narrow grip or letting wrists collapse backward.",
+        "tip": "Keep grip around shoulder width; close-grip does not mean hands touching."
+      },
+      {
+        "name": "Assisted Triceps Dip",
+        "equipment": "Dip station / assisted dip machine",
+        "prescription": "3 × 8–12 reps",
+        "steps": [
+          "Hold parallel bars with torso mostly upright and shoulders depressed.",
+          "Bend elbows to lower only as far as shoulders feel comfortable.",
+          "Press down through the bars until arms extend smoothly."
+        ],
+        "mistake": "Dropping too deep or allowing shoulders to shrug.",
+        "tip": "Use assistance and keep the movement controlled rather than chasing depth."
+      },
+      {
+        "name": "Cross-Body Cable Extension",
+        "equipment": "Cable + single handle",
+        "prescription": "2–3 × 12–15 / side",
+        "steps": [
+          "Set a pulley around shoulder height and stand side-on.",
+          "Keep upper arm close to your torso and extend the forearm across your body.",
+          "Return slowly while maintaining cable tension."
+        ],
+        "mistake": "Rotating the torso or moving the shoulder instead of the elbow.",
+        "tip": "Anchor the upper arm and use a light, precise load."
+      },
+      {
+        "name": "Dumbbell Triceps Kickback",
+        "equipment": "Dumbbells + bench",
+        "prescription": "2–3 × 12–15 reps",
+        "steps": [
+          "Hinge forward with one hand supported and upper arm parallel to torso.",
+          "Extend the elbow until the forearm lines up with the upper arm.",
+          "Bend the elbow slowly to return without moving the shoulder."
+        ],
+        "mistake": "Swinging the upper arm or using a weight that forces momentum.",
+        "tip": "Keep the upper arm fixed; this works best with lighter dumbbells."
+      },
+      {
+        "name": "Diamond Push-Up",
+        "equipment": "Bodyweight + floor",
+        "prescription": "2–3 × 6–12 reps",
+        "steps": [
+          "Set hands close under the chest in a comfortable narrow position.",
+          "Brace your body and lower with elbows angled back.",
+          "Push the floor away until arms extend without sagging hips."
+        ],
+        "mistake": "Forcing hands into a painful diamond or letting elbows flare.",
+        "tip": "Move hands slightly wider or elevate them on a bench to scale the exercise."
+      }
+    ]
+  },
+  {
+    "number": "06",
+    "name": "Forearms",
+    "key": "forearms",
+    "muscles": "Wrist flexors and extensors, brachioradialis and grip muscles",
+    "cardImage": "./body-parts/forearms.webp",
+    "guideImage": "./exercise-guides/forearms-top-10.webp",
+    "exercises": [
+      {
+        "name": "Seated Wrist Curl",
+        "equipment": "Dumbbell or barbell + bench",
+        "prescription": "2–3 × 12–20 reps",
+        "steps": [
+          "Rest forearms on thighs or a bench with palms facing up.",
+          "Allow wrists to extend slightly, then curl the hands upward.",
+          "Lower slowly through the same comfortable range."
+        ],
+        "mistake": "Moving the whole forearm or bouncing at the bottom.",
+        "tip": "Use a light load and keep the forearms fully supported."
+      },
+      {
+        "name": "Reverse Wrist Curl",
+        "equipment": "Dumbbell or barbell + bench",
+        "prescription": "2–3 × 12–20 reps",
+        "steps": [
+          "Support forearms with palms facing down and wrists just beyond the edge.",
+          "Raise the backs of your hands by extending the wrists.",
+          "Lower slowly without lifting the forearms."
+        ],
+        "mistake": "Using momentum or letting elbows leave the support.",
+        "tip": "Keep the range small and use a much lighter weight than wrist curls."
+      },
+      {
+        "name": "EZ-Bar Reverse Curl",
+        "equipment": "EZ-bar",
+        "prescription": "3 × 10–12 reps",
+        "steps": [
+          "Stand tall with an overhand grip and wrists straight.",
+          "Curl the bar while keeping elbows close to your sides.",
+          "Lower under control until arms are extended."
+        ],
+        "mistake": "Swinging the torso or bending the wrists to finish.",
+        "tip": "Think of lifting with the forearms while keeping upper arms quiet."
+      },
+      {
+        "name": "Dumbbell Hammer Curl",
+        "equipment": "Pair of dumbbells",
+        "prescription": "3 × 10–12 reps",
+        "steps": [
+          "Hold dumbbells with thumbs pointing forward and elbows by your ribs.",
+          "Curl without rotating the wrists.",
+          "Lower slowly and keep the shoulders relaxed."
+        ],
+        "mistake": "Letting elbows drift forward or twisting the dumbbells.",
+        "tip": "Maintain a neutral grip from start to finish."
+      },
+      {
+        "name": "Farmer's Carry",
+        "equipment": "Pair of heavy dumbbells or farmer handles",
+        "prescription": "3 × 20–40 m",
+        "steps": [
+          "Pick up the handles with a neutral spine and shoulders set down.",
+          "Walk with short, steady steps while keeping weights close to your sides.",
+          "Set the weights down carefully without rounding your back."
+        ],
+        "mistake": "Leaning side to side or allowing shoulders to creep toward the ears.",
+        "tip": "Choose a load you can carry without losing posture or grip."
+      },
+      {
+        "name": "Dead Hang",
+        "equipment": "Pull-up bar",
+        "prescription": "3 × 15–40 sec",
+        "steps": [
+          "Grip the bar securely with hands around shoulder width.",
+          "Let the body hang while keeping shoulders active and comfortable.",
+          "Step down safely before grip or shoulder position breaks."
+        ],
+        "mistake": "Hanging through painful shoulder discomfort or suddenly dropping.",
+        "tip": "Build time gradually; an active hang is a good starting point."
+      },
+      {
+        "name": "Plate Pinch Hold",
+        "equipment": "Weight plates",
+        "prescription": "3 × 15–30 sec",
+        "steps": [
+          "Pinch smooth plate faces together with fingertips and thumb.",
+          "Stand tall and hold the plates at your sides without resting them on your legs.",
+          "Lower carefully before your grip opens."
+        ],
+        "mistake": "Using plates that force the wrist to bend or letting them slide against the thigh.",
+        "tip": "Start with lighter plates and keep the wrist neutral."
+      },
+      {
+        "name": "Wrist Roller",
+        "equipment": "Wrist roller + light plate",
+        "prescription": "2–3 × 1–2 rolls",
+        "steps": [
+          "Hold the roller at shoulder height with arms extended comfortably.",
+          "Wind the rope upward using controlled wrist movements.",
+          "Unwind slowly; avoid letting the weight drop."
+        ],
+        "mistake": "Shrugging shoulders or letting the load free-fall on the way down.",
+        "tip": "Use a light plate and keep the motion smooth in both directions."
+      },
+      {
+        "name": "Cable Wrist Curl",
+        "equipment": "Low cable + straight handle",
+        "prescription": "2–3 × 12–20 reps",
+        "steps": [
+          "Sit facing the pulley with forearms supported and palms up.",
+          "Curl the handle by flexing wrists while keeping forearms still.",
+          "Return slowly until wrists extend comfortably."
+        ],
+        "mistake": "Pulling with elbows or allowing the cable to jerk the wrist.",
+        "tip": "Keep tension constant and use a controlled, pain-free range."
+      },
+      {
+        "name": "Behind-the-Back Wrist Curl",
+        "equipment": "Barbell",
+        "prescription": "2–3 × 12–15 reps",
+        "steps": [
+          "Hold a light barbell behind your hips with palms facing backward.",
+          "Allow the bar to roll toward fingertips only as far as grip stays secure.",
+          "Curl wrists to raise the bar back into the palms."
+        ],
+        "mistake": "Using heavy weight or allowing the bar to slip from the fingers.",
+        "tip": "Start very light and perform beside a rack for safe setup."
+      }
+    ]
+  },
+  {
+    "number": "07",
+    "name": "Abs",
+    "key": "abs",
+    "muscles": "Rectus abdominis, transverse abdominis and internal/external obliques",
+    "cardImage": "./body-parts/abs.webp",
+    "guideImage": "./exercise-guides/abs-top-10.webp",
+    "exercises": [
+      {
+        "name": "Cable Crunch",
+        "equipment": "High cable + rope",
+        "prescription": "3 × 10–15 reps",
+        "steps": [
+          "Kneel facing the pulley and hold the rope beside your head.",
+          "Curl your rib cage toward your pelvis without sitting your hips back.",
+          "Return slowly until your abdomen lengthens under control."
+        ],
+        "mistake": "Pulling with the arms or turning the movement into a hip hinge.",
+        "tip": "Exhale as you crunch and keep hips stacked over knees."
+      },
+      {
+        "name": "Reverse Crunch",
+        "equipment": "Exercise mat",
+        "prescription": "3 × 10–15 reps",
+        "steps": [
+          "Lie on your back with knees bent and hips at roughly 90 degrees.",
+          "Curl the pelvis gently off the floor toward the rib cage.",
+          "Lower slowly without swinging the legs."
+        ],
+        "mistake": "Throwing the knees toward the face using momentum.",
+        "tip": "Think of lifting the tailbone a few centimetres, not throwing the legs."
+      },
+      {
+        "name": "Hanging Knee Raise",
+        "equipment": "Pull-up / captain-chair station",
+        "prescription": "3 × 8–12 reps",
+        "steps": [
+          "Hang securely or support yourself on captain-chair pads.",
+          "Brace your abdomen and lift knees toward the chest without swinging.",
+          "Lower slowly until legs return beneath you."
+        ],
+        "mistake": "Kipping or letting the lower back swing at the bottom.",
+        "tip": "Start with bent knees and pause at the top to remove momentum."
+      },
+      {
+        "name": "Hanging Leg Raise",
+        "equipment": "Pull-up bar / captain-chair station",
+        "prescription": "3 × 6–10 reps",
+        "steps": [
+          "Begin from a controlled hang with shoulders stable.",
+          "Keep legs long and raise them as high as you can without swinging.",
+          "Lower slowly while maintaining trunk tension."
+        ],
+        "mistake": "Using a swing or arching the lower back to lift higher.",
+        "tip": "Bend knees slightly if straight-leg raises break your control."
+      },
+      {
+        "name": "Forearm Plank",
+        "equipment": "Exercise mat",
+        "prescription": "3 × 20–45 sec",
+        "steps": [
+          "Place elbows under shoulders and extend legs behind you.",
+          "Squeeze glutes and brace abs so head, hips and heels form one line.",
+          "Breathe steadily while holding; stop before the back sags."
+        ],
+        "mistake": "Letting hips sink or lifting them too high.",
+        "tip": "Think “ribs down, glutes tight” and build clean holds before longer ones."
+      },
+      {
+        "name": "Side Plank",
+        "equipment": "Exercise mat",
+        "prescription": "3 × 15–35 sec / side",
+        "steps": [
+          "Lie on one side with elbow directly under shoulder.",
+          "Lift hips until shoulders, hips and ankles form a straight line.",
+          "Hold while breathing steadily, then switch sides."
+        ],
+        "mistake": "Rolling the chest toward the floor or letting hips drop.",
+        "tip": "Bend the knees for an easier version while keeping the same alignment."
+      },
+      {
+        "name": "Dead Bug",
+        "equipment": "Exercise mat",
+        "prescription": "3 × 8–10 / side",
+        "steps": [
+          "Lie on your back with arms up and hips and knees bent to 90 degrees.",
+          "Brace so the lower back stays gently connected to the mat.",
+          "Extend opposite arm and leg slowly, return and alternate."
+        ],
+        "mistake": "Allowing the lower back to arch as the limbs move away.",
+        "tip": "Shorten the reach until you can keep the trunk completely steady."
+      },
+      {
+        "name": "Ab Wheel Rollout",
+        "equipment": "Ab wheel + mat",
+        "prescription": "3 × 6–10 reps",
+        "steps": [
+          "Kneel with wheel beneath shoulders and brace glutes and abdomen.",
+          "Roll forward only as far as you can prevent the lower back from arching.",
+          "Pull the wheel back toward your knees with control."
+        ],
+        "mistake": "Dropping the hips and overextending the lower back.",
+        "tip": "Start with a short range; increase distance only while bracing stays strong."
+      },
+      {
+        "name": "Bicycle Crunch",
+        "equipment": "Exercise mat",
+        "prescription": "3 × 12–20 total reps",
+        "steps": [
+          "Lie back with hands lightly supporting the head and knees raised.",
+          "Rotate one shoulder toward the opposite knee as the other leg extends.",
+          "Alternate slowly without pulling on your neck."
+        ],
+        "mistake": "Yanking the head or rushing through short, uncontrolled twists.",
+        "tip": "Rotate through the rib cage and keep the lower back steady."
+      },
+      {
+        "name": "Pallof Press",
+        "equipment": "Cable or resistance band",
+        "prescription": "3 × 10–12 / side",
+        "steps": [
+          "Stand side-on to the anchor with handle held at the sternum.",
+          "Brace your abdomen and press hands straight forward without rotating.",
+          "Bring hands back slowly and repeat before switching sides."
+        ],
+        "mistake": "Letting the cable rotate your shoulders or shifting the hips.",
+        "tip": "Keep hips and chest facing forward; resist the pull rather than twisting."
+      }
+    ]
+  },
+  {
+    "number": "08",
+    "name": "Quadriceps",
+    "key": "quadriceps",
+    "muscles": "Rectus femoris and vastus lateralis, medialis and intermedius",
+    "cardImage": "./body-parts/quadriceps.webp",
+    "guideImage": "./exercise-guides/quadriceps-top-10.webp",
+    "exercises": [
+      {
+        "name": "High-Bar Back Squat",
+        "equipment": "Barbell + squat rack",
+        "prescription": "3 × 6–10 reps",
+        "steps": [
+          "Set the bar across the upper traps and stand with feet around shoulder width.",
+          "Brace, sit between the hips and knees, and keep heels grounded.",
+          "Drive through the whole foot to stand while knees track over toes."
+        ],
+        "mistake": "Knees collapsing inward, heels lifting or losing a neutral trunk position.",
+        "tip": "Use a depth you can control and keep the bar balanced over mid-foot."
+      },
+      {
+        "name": "Front Squat",
+        "equipment": "Barbell + rack",
+        "prescription": "3 × 6–10 reps",
+        "steps": [
+          "Rest the bar across the front shoulders with elbows pointing forward.",
+          "Brace and squat while keeping chest and elbows lifted.",
+          "Push through the floor to stand without letting elbows drop."
+        ],
+        "mistake": "Allowing elbows to fall or letting the torso collapse forward.",
+        "tip": "Use straps or a cross-arm grip if wrist mobility limits the rack position."
+      },
+      {
+        "name": "Hack Squat",
+        "equipment": "Hack squat machine",
+        "prescription": "3 × 8–12 reps",
+        "steps": [
+          "Set shoulders under pads and place feet around shoulder width.",
+          "Lower the sled under control while knees track in line with toes.",
+          "Press through the platform without forcefully locking knees."
+        ],
+        "mistake": "Rounding the pelvis off the pad or bouncing at the bottom.",
+        "tip": "Adjust stance and depth to keep the hips supported throughout."
+      },
+      {
+        "name": "Leg Press — Quad Stance",
+        "equipment": "Leg press machine",
+        "prescription": "3 × 10–12 reps",
+        "steps": [
+          "Place feet slightly lower on the platform if comfortable and keep heels planted.",
+          "Lower the sled until thighs approach your torso without hips rounding.",
+          "Press up smoothly, stopping just short of hard knee lockout."
+        ],
+        "mistake": "Letting the lower back peel off the pad or locking knees aggressively.",
+        "tip": "Use a controlled depth; do not sacrifice pelvic position for extra range."
+      },
+      {
+        "name": "Leg Extension",
+        "equipment": "Leg extension machine",
+        "prescription": "3 × 12–15 reps",
+        "steps": [
+          "Align the machine pivot with your knee and position the pad above ankles.",
+          "Extend knees smoothly until legs are comfortably straight.",
+          "Lower slowly without allowing the weight stack to slam."
+        ],
+        "mistake": "Swinging the legs or using a load that causes knee discomfort.",
+        "tip": "Pause briefly at the top and use a load you can control."
+      },
+      {
+        "name": "Bulgarian Split Squat",
+        "equipment": "Dumbbells + bench",
+        "prescription": "3 × 8–10 / leg",
+        "steps": [
+          "Place rear foot on a low bench and set the front foot far enough forward.",
+          "Lower under control while the front knee tracks over the foot.",
+          "Drive through the front foot to return, then switch legs."
+        ],
+        "mistake": "Using a bench that is too high or losing balance by rushing.",
+        "tip": "Hold a support lightly while learning the movement and keep most load on the front leg."
+      },
+      {
+        "name": "Walking Lunge",
+        "equipment": "Bodyweight or dumbbells",
+        "prescription": "3 × 10–12 / leg",
+        "steps": [
+          "Stand tall with feet hip-width apart and brace your trunk.",
+          "Step forward and lower until both knees bend comfortably.",
+          "Push through the front foot to step through into the next lunge."
+        ],
+        "mistake": "Taking steps too narrow or allowing the front knee to collapse inward.",
+        "tip": "Keep feet on two parallel tracks and control each landing."
+      },
+      {
+        "name": "Goblet Squat",
+        "equipment": "Dumbbell or kettlebell",
+        "prescription": "3 × 10–12 reps",
+        "steps": [
+          "Hold the weight close to your chest with elbows pointing down.",
+          "Squat between your hips while keeping heels grounded and chest tall.",
+          "Stand by pushing through the whole foot."
+        ],
+        "mistake": "Letting the weight drift away or lifting the heels.",
+        "tip": "Use the weight as a counterbalance and keep knees tracking with toes."
+      },
+      {
+        "name": "Step-Up",
+        "equipment": "Stable box + dumbbells optional",
+        "prescription": "3 × 8–10 / leg",
+        "steps": [
+          "Choose a box height that lets your whole foot sit securely on top.",
+          "Drive through the elevated foot to stand without pushing hard off the floor leg.",
+          "Step down slowly and repeat on the same side."
+        ],
+        "mistake": "Pushing off excessively with the trailing foot or dropping down.",
+        "tip": "Start with a lower box and keep the knee aligned with the toes."
+      },
+      {
+        "name": "Sissy Squat",
+        "equipment": "Sissy squat machine / stable support",
+        "prescription": "2–3 × 8–12 reps",
+        "steps": [
+          "Hold the support and set knees against the machine pads if available.",
+          "Lean back as knees travel forward, keeping hips extended and trunk aligned.",
+          "Return upright slowly without bouncing at the bottom."
+        ],
+        "mistake": "Forcing a deep range or attempting it without stable support.",
+        "tip": "Use assistance, start with partial range and stop if knees feel painful."
+      }
+    ]
+  },
+  {
+    "number": "09",
+    "name": "Hamstrings",
+    "key": "hamstrings",
+    "muscles": "Biceps femoris, semitendinosus and semimembranosus",
+    "cardImage": "./body-parts/hamstrings.webp",
+    "guideImage": "./exercise-guides/hamstrings-top-10.webp",
+    "exercises": [
+      {
+        "name": "Romanian Deadlift",
+        "equipment": "Barbell or dumbbells",
+        "prescription": "3 × 8–10 reps",
+        "steps": [
+          "Stand tall with weight against the thighs and knees softly bent.",
+          "Push hips backward while sliding the weight close along the legs.",
+          "Drive hips forward to stand, keeping the spine neutral."
+        ],
+        "mistake": "Rounding the back or turning the hinge into a deep squat.",
+        "tip": "Stop when hamstrings feel stretched and your back position is still solid."
+      },
+      {
+        "name": "Seated Leg Curl",
+        "equipment": "Seated leg curl machine",
+        "prescription": "3 × 10–12 reps",
+        "steps": [
+          "Adjust the seat and pads so knees align with the machine pivot.",
+          "Curl heels down and back while keeping hips against the seat.",
+          "Return slowly until knees are comfortably extended."
+        ],
+        "mistake": "Lifting hips from the seat or letting the stack bounce.",
+        "tip": "Pause briefly in the contracted position and control the return."
+      },
+      {
+        "name": "Lying Leg Curl",
+        "equipment": "Lying leg curl machine",
+        "prescription": "3 × 10–12 reps",
+        "steps": [
+          "Align knees with the machine pivot and place the ankle pad above heels.",
+          "Curl the pad toward your glutes without lifting hips.",
+          "Lower slowly to the starting position."
+        ],
+        "mistake": "Arching the lower back or swinging the pad.",
+        "tip": "Keep pelvis pressed into the bench and use a smooth tempo."
+      },
+      {
+        "name": "Nordic Hamstring Curl",
+        "equipment": "Nordic bench / secured ankles",
+        "prescription": "2–3 × 4–6 reps",
+        "steps": [
+          "Kneel with ankles securely held and body straight from knees to shoulders.",
+          "Lower forward slowly by resisting with hamstrings.",
+          "Catch with hands, assist the return and reset for the next rep."
+        ],
+        "mistake": "Dropping suddenly or bending at the hips to avoid the eccentric load.",
+        "tip": "Use band assistance or a shorter range; build this demanding exercise gradually."
+      },
+      {
+        "name": "Single-Leg Romanian Deadlift",
+        "equipment": "Dumbbell or kettlebell",
+        "prescription": "3 × 8–10 / leg",
+        "steps": [
+          "Stand on one leg with a soft knee and weight in the opposite hand.",
+          "Hinge at the hip as the free leg travels backward and torso inclines forward.",
+          "Drive through the standing foot to return upright without twisting."
+        ],
+        "mistake": "Opening the pelvis sideways or losing balance by rushing.",
+        "tip": "Keep hip bones facing the floor and use a wall for balance if needed."
+      },
+      {
+        "name": "Good Morning",
+        "equipment": "Light barbell",
+        "prescription": "2–3 × 8–10 reps",
+        "steps": [
+          "Place a light bar across the upper back and stand with knees soft.",
+          "Push hips backward while keeping the spine neutral and chest braced.",
+          "Drive hips forward to stand tall without leaning back."
+        ],
+        "mistake": "Loading too heavy or bending the knees into a squat.",
+        "tip": "Learn the hip hinge with a dowel before adding a barbell."
+      },
+      {
+        "name": "Glute-Ham Raise",
+        "equipment": "Glute-ham developer",
+        "prescription": "2–3 × 6–10 reps",
+        "steps": [
+          "Secure feet and set knees near the pad edge with torso upright.",
+          "Lower forward slowly while keeping hips extended.",
+          "Curl back up by flexing knees and maintaining a straight body line."
+        ],
+        "mistake": "Folding at the hips or dropping into the bottom.",
+        "tip": "Use band assistance or partial range while learning the movement."
+      },
+      {
+        "name": "Stability-Ball Hamstring Curl",
+        "equipment": "Stability ball + mat",
+        "prescription": "3 × 10–15 reps",
+        "steps": [
+          "Lie on your back with heels on the ball and hips lifted.",
+          "Pull the ball toward your hips by bending knees while keeping hips raised.",
+          "Roll the ball away slowly without letting hips collapse."
+        ],
+        "mistake": "Dropping the hips or rolling the ball too quickly.",
+        "tip": "Start with small controlled reps and keep your pelvis level."
+      },
+      {
+        "name": "Cable Pull-Through",
+        "equipment": "Low cable + rope",
+        "prescription": "3 × 10–12 reps",
+        "steps": [
+          "Stand facing away from a low pulley with rope between your legs.",
+          "Hinge hips backward with a neutral spine and knees softly bent.",
+          "Drive hips forward to stand tall while squeezing glutes and hamstrings."
+        ],
+        "mistake": "Squatting down or leaning the torso backward at the finish.",
+        "tip": "Keep the cable close and make the movement a hip hinge."
+      },
+      {
+        "name": "Kettlebell Swing",
+        "equipment": "Kettlebell",
+        "prescription": "3 × 10–15 reps",
+        "steps": [
+          "Stand with feet slightly wider than hips and hinge to hold the bell.",
+          "Hike the bell back between thighs, then drive hips forward powerfully.",
+          "Let the bell float to chest height and guide it back into the next hinge."
+        ],
+        "mistake": "Lifting with the arms or squatting the bell upward.",
+        "tip": "The hips generate the swing; learn the hinge first and keep the back neutral."
+      }
+    ]
+  },
+  {
+    "number": "10",
+    "name": "Calves",
+    "key": "calves",
+    "muscles": "Gastrocnemius and soleus",
+    "cardImage": "./body-parts/calves.webp",
+    "guideImage": "./exercise-guides/calves-top-10.webp",
+    "exercises": [
+      {
+        "name": "Standing Calf Raise",
+        "equipment": "Standing calf raise machine",
+        "prescription": "3 × 10–15 reps",
+        "steps": [
+          "Set shoulders under pads and place forefeet on the platform.",
+          "Lower heels slowly into a comfortable stretch.",
+          "Rise onto the balls of your feet and pause at the top."
+        ],
+        "mistake": "Bouncing through the bottom or using tiny partial repetitions.",
+        "tip": "Use a full controlled range and keep knees softly extended."
+      },
+      {
+        "name": "Seated Calf Raise",
+        "equipment": "Seated calf raise machine",
+        "prescription": "3 × 12–20 reps",
+        "steps": [
+          "Sit with knees under the pad and balls of feet on the footplate.",
+          "Lower heels until calves stretch comfortably.",
+          "Press through the big-toe side of the foot and pause at the top."
+        ],
+        "mistake": "Rushing reps or letting ankles roll outward.",
+        "tip": "Keep pressure evenly through the forefoot and control the bottom position."
+      },
+      {
+        "name": "Leg Press Calf Raise",
+        "equipment": "Leg press machine",
+        "prescription": "3 × 12–15 reps",
+        "steps": [
+          "Set the balls of feet on the lower edge of the platform with legs softly bent.",
+          "Lower the heels slowly while keeping the sled secure.",
+          "Press through the forefoot to point toes away, then pause."
+        ],
+        "mistake": "Letting feet slip too low or bending knees to move the sled.",
+        "tip": "Use a secure foot position and a small, deliberate ankle movement."
+      },
+      {
+        "name": "Smith Machine Calf Raise",
+        "equipment": "Smith machine + step platform",
+        "prescription": "3 × 10–15 reps",
+        "steps": [
+          "Place forefeet on a stable step with the bar across upper traps.",
+          "Lower heels below the step slowly while keeping knees extended.",
+          "Raise heels as high as possible without bouncing."
+        ],
+        "mistake": "Using an unstable step or locking knees aggressively.",
+        "tip": "Set safety stops and begin with a light load."
+      },
+      {
+        "name": "Single-Leg Calf Raise",
+        "equipment": "Step + hand support",
+        "prescription": "3 × 10–15 / leg",
+        "steps": [
+          "Stand on one foot with forefoot on a step and hold a rail lightly.",
+          "Lower heel slowly into a comfortable stretch.",
+          "Rise onto the ball of the foot, pause and repeat before changing sides."
+        ],
+        "mistake": "Twisting the ankle or pushing heavily through the support hand.",
+        "tip": "Keep the ankle tracking straight over the second toe."
+      },
+      {
+        "name": "Donkey Calf Raise",
+        "equipment": "Donkey calf machine",
+        "prescription": "3 × 12–15 reps",
+        "steps": [
+          "Set hips under the pad and place forefeet on the platform.",
+          "Allow heels to lower under control while hips stay hinged and supported.",
+          "Raise heels smoothly and squeeze calves at the top."
+        ],
+        "mistake": "Rounding the back or bouncing out of the stretch.",
+        "tip": "Keep the machine pad secure and use a controlled ankle range."
+      },
+      {
+        "name": "Bent-Knee Calf Raise",
+        "equipment": "Seated machine or bodyweight",
+        "prescription": "3 × 15–20 reps",
+        "steps": [
+          "Bend knees slightly and position forefeet on a stable platform.",
+          "Lower heels slowly while maintaining the bent-knee position.",
+          "Press through the forefoot and pause at the top."
+        ],
+        "mistake": "Straightening the knees during each repetition.",
+        "tip": "Keep the knee angle fixed to bias the soleus."
+      },
+      {
+        "name": "Hack Squat Calf Press",
+        "equipment": "Hack squat machine",
+        "prescription": "3 × 12–15 reps",
+        "steps": [
+          "Set shoulders under pads and place forefeet securely on the lower platform.",
+          "Keep knees softly extended and lower heels slowly.",
+          "Press through the forefoot to raise heels without moving the sled with the knees."
+        ],
+        "mistake": "Using a foot position that feels unstable or bouncing the machine.",
+        "tip": "Use the safety lock correctly and keep the movement isolated at the ankles."
+      },
+      {
+        "name": "Stair Calf Raise",
+        "equipment": "Stair or sturdy step + rail",
+        "prescription": "2–3 × 12–20 reps",
+        "steps": [
+          "Stand on the balls of both feet at the edge and hold the rail.",
+          "Lower heels below step level only as far as comfortable.",
+          "Rise to tiptoes and pause before lowering again."
+        ],
+        "mistake": "Rushing repetitions or using a step that is not secure.",
+        "tip": "Keep the rail for balance, not to pull yourself upward."
+      },
+      {
+        "name": "Jump Rope",
+        "equipment": "Skipping rope",
+        "prescription": "3 × 30–60 sec",
+        "steps": [
+          "Hold handles lightly with elbows close to your sides.",
+          "Make small jumps from the balls of your feet with knees soft.",
+          "Turn the rope from the wrists and land quietly at a steady rhythm."
+        ],
+        "mistake": "Jumping too high or landing heavily on the heels.",
+        "tip": "Start with short intervals and increase duration as coordination improves."
+      }
+    ]
+  }
+];
 
   const cardsRoot = document.getElementById('bpCards');
   const viewAllButton = document.getElementById('bpViewAll');
@@ -6724,37 +8019,36 @@ body { background-color: #F5F5F7 !important; color: #1D1D1F !important; }
 
   const escapeHTML = value => String(value).replace(/[&<>"']/g, ch => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[ch]));
 
-  function bodyIllustration(partName) {
-    const panelClass = {
-      Chest: 'chest',
-      Back: 'back',
-      Shoulders: 'shoulders',
-      Biceps: 'biceps',
-      Triceps: 'triceps',
-      Legs: 'legs',
-      Core: 'core',
-      Glutes: 'glutes'
-    }[partName] || 'chest';
-    return `<span class="body-atlas body-atlas-${panelClass}" role="presentation"></span>`;
-  }
-
   if (cardsRoot && viewAllButton && modalLayer && dialog && closeButton && modalTitle && modalMuscles && modalContent) {
     const cards = BODY_PARTS.map((part, index) => {
       const card = document.createElement('button');
       card.type = 'button';
       card.className = 'bp-card';
       card.dataset.index = String(index);
-      card.setAttribute('aria-label', `Open ${part.name} training guide, ${part.exercises.length} exercises`);
-      card.innerHTML = `<span class="bp-card-visual" aria-hidden="true"><span class="bp-card-number">${part.number}</span>${bodyIllustration(part.name)}<span class="bp-card-plus">+</span></span><span class="bp-card-info"><strong>${escapeHTML(part.name)}</strong><small>${part.exercises.length} exercises · Open guide</small></span>`;
+      card.setAttribute('aria-label', `Open ${part.name} training guide, 10 exercises`);
+      card.innerHTML = `
+        <span class="bp-card-visual" aria-hidden="true">
+          <span class="bp-card-number">${part.number}</span>
+          <img class="bp-card-image" src="${escapeHTML(part.cardImage)}" alt="" loading="lazy" decoding="async">
+          <span class="bp-card-visual-fallback">${escapeHTML(part.name)}</span>
+          <span class="bp-card-plus">+</span>
+        </span>
+        <span class="bp-card-info"><strong>${escapeHTML(part.name)}</strong><small>10 Exercises · Open guide</small></span>`;
+      const cardImage = card.querySelector('.bp-card-image');
+      cardImage.addEventListener('error', () => {
+        card.classList.add('bp-card-image-missing');
+        cardImage.hidden = true;
+      }, {once:true});
       cardsRoot.appendChild(card);
       return card;
     });
 
-    let showAll = false;
+    let showAll = true;
     let previousFocus = null;
 
     function updateCardVisibility() {
       cards.forEach((card, index) => { card.hidden = !showAll && index >= 4; });
+      viewAllButton.hidden = cards.length <= 4;
       viewAllButton.innerHTML = showAll ? 'Show Less <span class="arrow">↑</span>' : 'View All Body Parts <span class="arrow">↓</span>';
       viewAllButton.setAttribute('aria-expanded', String(showAll));
     }
@@ -6770,14 +8064,24 @@ body { background-color: #F5F5F7 !important; color: #1D1D1F !important; }
       const part = BODY_PARTS[index];
       modalTitle.textContent = part.name + ' Training';
       modalMuscles.textContent = 'TARGET MUSCLES: ' + part.muscles;
-      modalContent.innerHTML = `<div class="bp-exercise-grid">${part.exercises.map((exercise, i) => `
-        <article class="bp-exercise">
-          <div class="bp-exercise-top"><div><span class="bp-exercise-number">EXERCISE ${String(i+1).padStart(2,'0')}</span><h3>${escapeHTML(exercise.name)}</h3></div><span class="bp-prescription">${escapeHTML(exercise.prescription)}</span></div>
-          <p class="bp-exercise-equipment"><strong>Equipment:</strong> ${escapeHTML(exercise.equipment)}</p>
-          <span class="bp-steps-title">HOW TO PERFORM</span>
-          <ol class="bp-steps">${exercise.steps.map(step => `<li>${escapeHTML(step)}</li>`).join('')}</ol>
-          <div class="bp-guidance"><div class="bp-mistake"><strong>COMMON MISTAKE</strong><p>${escapeHTML(exercise.mistake)}</p></div><div><strong>TRAINER TIP</strong><p>${escapeHTML(exercise.tip)}</p></div></div>
-        </article>`).join('')}</div>`;
+      modalContent.innerHTML = `
+        <figure class="bp-guide-sheet">
+          <img class="bp-guide-image" src="${escapeHTML(part.guideImage)}" alt="Top 10 ${escapeHTML(part.name)} exercises reference sheet" decoding="async">
+          <figcaption>TOP 10 ${escapeHTML(part.name.toUpperCase())} EXERCISES · VISUAL REFERENCE</figcaption>
+        </figure>
+        <div class="bp-exercise-grid">${part.exercises.map((exercise, i) => `
+          <article class="bp-exercise">
+            <div class="bp-exercise-top"><div><span class="bp-exercise-number">EXERCISE ${String(i+1).padStart(2,'0')}</span><h3>${escapeHTML(exercise.name)}</h3></div><span class="bp-prescription">${escapeHTML(exercise.prescription)}</span></div>
+            <p class="bp-exercise-equipment"><strong>Equipment:</strong> ${escapeHTML(exercise.equipment)}</p>
+            <span class="bp-steps-title">HOW TO PERFORM</span>
+            <ol class="bp-steps">${exercise.steps.map(step => `<li>${escapeHTML(step)}</li>`).join('')}</ol>
+            <div class="bp-guidance"><div class="bp-mistake"><strong>COMMON MISTAKE</strong><p>${escapeHTML(exercise.mistake)}</p></div><div><strong>TRAINER CUE</strong><p>${escapeHTML(exercise.tip)}</p></div></div>
+          </article>`).join('')}</div>`;
+      const guideImage = modalContent.querySelector('.bp-guide-image');
+      guideImage.addEventListener('error', () => {
+        const sheet = guideImage.closest('.bp-guide-sheet');
+        if (sheet) sheet.hidden = true;
+      }, {once:true});
     }
 
     function openPart(index) {
@@ -6813,6 +8117,7 @@ body { background-color: #F5F5F7 !important; color: #1D1D1F !important; }
     });
   }
 
+  // The image paths above point to normal files in the GitHub repository; no image data is embedded.
   // Dock state is observed at a narrow reading band; no per-frame layout scans while scrolling.
   const dockLinks = Array.from(document.querySelectorAll('.mf-dock-link'));
   const observed = dockLinks.map(link => {
