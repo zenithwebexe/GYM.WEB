@@ -6179,7 +6179,7 @@ body { background-color: #F5F5F7 !important; color: #1D1D1F !important; }
     controlslist="nodownload noplaybackrate noremoteplayback"
     tabindex="-1"
     aria-hidden="true">
-    <source src="./gym_intro_logo.mp4" type="video/mp4" />
+    <!-- Source is selected by the intro controller for the current viewport. -->
   </video>
 </div>
 <script id="iron-room-video-intro-controller">
@@ -6194,6 +6194,11 @@ body { background-color: #F5F5F7 !important; color: #1D1D1F !important; }
     overlay.remove();
     return;
   }
+
+  // Use the portrait intro on the site's mobile breakpoint and landscape intro elsewhere.
+  const useMobileIntro = window.matchMedia ? window.matchMedia('(max-width: 760px)').matches : window.innerWidth <= 760;
+  video.src = useMobileIntro ? './gym_intro_mobile.mp4' : './gym_intro_desktop.mp4';
+  video.load();
 
   let finished = false;
   let fallbackTimer = 0;
